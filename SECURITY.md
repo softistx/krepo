@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 **Do not open a public issue.** Report it privately through
-[GitHub Security Advisories](https://github.com/softistx/nxgt-krepo/security/advisories/new),
+[GitHub Security Advisories](https://github.com/softistx/krepo/security/advisories/new),
 which lets us discuss and fix the problem before it is visible.
 
 Tell us which library and version, what an attacker can do, and the smallest way to reproduce it.

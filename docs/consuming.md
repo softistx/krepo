@@ -7,7 +7,7 @@ the POM: **you do not need the Kotlin Toolchain to consume them**, and you need 
 
 **Each library family carries its own version** — the snippets below use `0.2.1`, the version
 everything shared before the split. For a given artifact's current version, look at its
-`<family>@<version>` [tag](https://github.com/softistx/nxgt-krepo/tags) or at Maven Central.
+`<family>@<version>` [tag](https://github.com/softistx/krepo/tags) or at Maven Central.
 [*Versions move per family*](#versions-move-per-family-not-all-at-once) below says what that
 does and does not promise.
 
