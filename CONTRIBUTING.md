@@ -18,8 +18,8 @@ and CI runs that one.
 You do **not** need a JDK or a Kotlin compiler: the `./kotlin` wrapper provisions both.
 
 ```bash
-git clone https://github.com/softistx/nxgt-krepo.git
-cd nxgt-krepo
+git clone https://github.com/softistx/krepo.git
+cd krepo
 bun install          # release tooling; the Kotlin build does not need it
 ./kotlin build        # the first run downloads a CLI, a JRE and every dependency — be patient
 ./kotlin test
@@ -137,7 +137,7 @@ required. [`docs/releasing.md`](docs/releasing.md) has it.
 
 ## Reporting something instead
 
-A bug or an idea: [open an issue](https://github.com/softistx/nxgt-krepo/issues/new/choose).
+A bug or an idea: [open an issue](https://github.com/softistx/krepo/issues/new/choose).
 A vulnerability: **not** an issue — see [SECURITY.md](SECURITY.md).
 
 By contributing you agree your work is licensed under [Apache-2.0](LICENSE), and to the

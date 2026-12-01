@@ -44,9 +44,9 @@ settings:
     # will require of every artifact. Unlike signing, none of it breaks anything locally, so it is
     # committed rather than injected.
     pom:
-      url: https://github.com/softistx/nxgt-krepo
+      url: https://github.com/softistx/krepo
       # Shorthand for pom.scm.url; connection and developerConnection derive as `scm:git:$url`.
-      scm: https://github.com/softistx/nxgt-krepo.git
+      scm: https://github.com/softistx/krepo.git
       licenses:
         - name: Apache-2.0
           url: https://www.apache.org/licenses/LICENSE-2.0

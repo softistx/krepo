@@ -117,7 +117,7 @@ jobs:
                    KOTLIN_TOOLCHAIN_SIGNING_KEY; do
             if [ -z "${!v:-}" ]; then
               echo "::error::$v is empty. Check the softistx organisation secret exists and that its"
-              echo "repository access includes softistx/nxgt-krepo."
+              echo "repository access includes softistx/krepo."
               exit 1
             fi
           done

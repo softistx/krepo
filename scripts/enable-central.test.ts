@@ -15,7 +15,7 @@ const TEMPLATE = `settings:
     # A sources jar per platform.
     publishSources: true
     pom:
-      url: https://github.com/softistx/nxgt-krepo
+      url: https://github.com/softistx/krepo
 
 repositories:
   - url: mavenLocal
@@ -56,7 +56,7 @@ describe("enabling Maven Central", () => {
             enableCentral(root);
             expect(read(root)).toMatch(/group: io\.github\.softistx/);
             expect(read(root)).toMatch(/^ {4}version: 0\.1\.0$/m);
-            expect(read(root)).toMatch(/url: https:\/\/github\.com\/softistx\/nxgt-krepo/);
+            expect(read(root)).toMatch(/url: https:\/\/github\.com\/softistx\/krepo/);
             expect(read(root)).toMatch(/^ {2}- url: mavenLocal$/m);
         });
     });

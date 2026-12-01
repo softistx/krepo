@@ -4,7 +4,7 @@
 
 ### Minor Changes
 
-- [#321](https://github.com/softistx/nxgt-krepo/pull/321) [`18abc6f`](https://github.com/softistx/nxgt-krepo/commit/18abc6ff525567c44b66049f578785f0cc675da4) Thanks [@SteveGT96](https://github.com/SteveGT96)! - BREAKING: `security` is modelled as alternatives (OR), each an AND of schemes, instead of being flattened. `Operation.security`
+- [#321](https://github.com/softistx/krepo/pull/321) [`18abc6f`](https://github.com/softistx/krepo/commit/18abc6ff525567c44b66049f578785f0cc675da4) Thanks [@SteveGT96](https://github.com/SteveGT96)! - BREAKING: `security` is modelled as alternatives (OR), each an AND of schemes, instead of being flattened. `Operation.security`
   is now `List<List<SecurityRequirement>>` and `@ApiOperation(security = [...])` carries one string per alternative,
   its schemes joined by `,`, with `""` for the anonymous alternative `{}`.
   
@@ -22,7 +22,7 @@
 
 ### Patch Changes
 
-- [#250](https://github.com/softistx/nxgt-krepo/pull/250) [`a532490`](https://github.com/softistx/nxgt-krepo/commit/a532490c89e008572840e11ec4e1350b69056fd6) Thanks [@SteveGT96](https://github.com/SteveGT96)! - The server dependencies move to their latest patch and minor releases: Ktor 3.6.0, the MongoDB driver 5.13.0, Kafka clients 4.4.0, the RabbitMQ client 5.37.0, Hibernate Validator 9.1.5 and KotlinPoet 2.4.0. Lettuce stays at 7.7 and kotlinx.serialization at the toolchain's 1.11.0.
+- [#250](https://github.com/softistx/krepo/pull/250) [`a532490`](https://github.com/softistx/krepo/commit/a532490c89e008572840e11ec4e1350b69056fd6) Thanks [@SteveGT96](https://github.com/SteveGT96)! - The server dependencies move to their latest patch and minor releases: Ktor 3.6.0, the MongoDB driver 5.13.0, Kafka clients 4.4.0, the RabbitMQ client 5.37.0, Hibernate Validator 9.1.5 and KotlinPoet 2.4.0. Lettuce stays at 7.7 and kotlinx.serialization at the toolchain's 1.11.0.
 
 <!-- Everything below the title is written by Changesets, newest first; this note is a footer
      because anything between the title and the first section would be pushed down by every

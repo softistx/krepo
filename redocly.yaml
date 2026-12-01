@@ -18,5 +18,5 @@ apis:
       # The server really is localhost: this is a demo run from a checkout, not a deployment.
       no-server-example.com: off
 
-      # There is no LICENSE in this repo to point `info.license` at.
+      # The example's OpenAPI document declares no `info.license`; the repo itself is Apache-2.0.
       info-license: off

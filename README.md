@@ -1,6 +1,6 @@
 # nxgt-krepo
 
-[![CI](https://github.com/softistx/nxgt-krepo/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/softistx/nxgt-krepo/actions/workflows/ci.yml)
+[![CI](https://github.com/softistx/krepo/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/softistx/krepo/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 **Seventeen Kotlin libraries in forty-five published modules**, under `io.github.softistx:stx-*` — a Ktor and Spring
