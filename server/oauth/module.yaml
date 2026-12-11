@@ -28,6 +28,7 @@ dependencies:
   - $libs.koin.logger.slf4j
   - $libs.koin.annotations
   - $libs.jackson.annotations
+  - $kotlin.serialization.json
 
 test-dependencies:
   - $ktor.server.testHost
@@ -51,7 +52,7 @@ settings:
     enabled: true
     version: 3.6.0
   kotlin:
-    serialization: json
+    serialization: enabled
     compilerPlugins:
       - id: io.insert-koin.compiler.plugin
         dependency: $libs.koin.compiler

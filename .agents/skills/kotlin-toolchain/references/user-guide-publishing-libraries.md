@@ -1,4 +1,4 @@
-<!-- Generated from https://kotlin-toolchain.org/0.13/user-guide/publishing/ (v0.13) on 2026-10-01. Do not edit; re-run fetch_docs.py. -->
+<!-- Generated from https://kotlin-toolchain.org/latest/user-guide/publishing/libraries/ (v0.14) on 2026-12-11. Do not edit; re-run fetch_docs.py. -->
 
 # Publishing libraries
 
@@ -10,13 +10,9 @@ With a little bit of configuration, you'll be able to publish using the `kotlin 
 
 ## Supported components
 
-All library modules (JVM and multiplatform) can be published to Maven repositories. All Kotlin platforms are supported.
+All library modules (JVM and multiplatform) can be published to Maven repositories. All Kotlin platforms are supported, as well as Compose Resources.
 
 Libraries that bind to native C libraries are covered as well: the `cinterop` bindings are published both in their commonized form, for use from common code, and per platform, so your users get the same C API you compiled against without setting up interop themselves.
-
-> **Compose Multiplatform resources**
-
-Resources of Compose Multiplatform libraries are not part of the publication yet (see [KTC-5698](https://youtrack.jetbrains.com/issue/KTC-5698/Support-publication-of-composeResources-as-a-part-of-KMP-library-publication)).
 
 ## Interoperability with Maven/Gradle
 
@@ -166,10 +162,33 @@ In order to publish using `kotlin publish mavenCentral`, you'll need to provide 
 | `KOTLIN\_TOOLCHAIN\_MAVEN\_CENTRAL\_PASSWORD` | The `password` part of your Central Portal [user token](https://central.sonatype.org/publish/generate-portal-token/). |
 | `KOTLIN\_TOOLCHAIN\_SIGNING\_KEY` | The ASCII-armored PGP signing key to use to sign artifacts. You can export a private key in this format using the `gpg --export-secret-keys --armor <KEY\_ID>` command. |
 | `KOTLIN\_TOOLCHAIN\_SIGNING\_KEY\_PASSPHRASE` | (optional) The passphrase to unlock the PGP key, if there is one. |
+| `KOTLIN\_TOOLCHAIN\_SIGNING\_KEY\_ID` | (optional) The ID of the signing (sub-)key to use, if `KOTLIN\_TOOLCHAIN\_SIGNING\_KEY` contains several usable ones. See Using a signing subkey. |
+
+> **Signing and Maven Local**
+
+Artifacts published to Maven Local are never signed, so you don't need a signing key for `kotlin publish mavenLocal`. To check the signatures locally, build the Maven Central bundle with `kotlin package --format=maven-central-bundle`.
 
 > **How do I get a PGP signing key?**
 
 If you have never needed a PGP signing key before, it might not be obvious to get started. Follow the instructions to [create and prepare a key](https://central.sonatype.org/publish/requirements/gpg) on the Maven Central website.
+
+#### Using a signing subkey
+
+A PGP key can contain several subkeys. Artifacts are signed with the only signing-capable subkey that carries its secret key material, so you usually don't have to configure anything.
+
+In particular, you can keep your primary key offline or on a hardware token, and only export the signing subkey:
+
+```
+gpg --export-secret-subkeys --armor '<SUBKEY_ID>!'
+```
+
+Such an export also contains the primary key, but only as a stub without any secret key material. Stubs are never used for signing.
+
+If several signing subkeys of your key can be used, publication fails with an error listing them, and you must pick one explicitly with `KOTLIN\_TOOLCHAIN\_SIGNING\_KEY\_ID`. All the forms printed by `gpg --list-keys` are accepted: a short key ID, a long key ID, or a full fingerprint.
+
+> **Avoid subkeys for Maven and Nexus**
+
+Maven and the Nexus Repository Manager can only verify signatures against primary keys. Avoid signing with a subkey if you want to make sure these tools recognize your signature.
 
 ### Publishing command
 
@@ -193,6 +212,28 @@ By default, the Kotlin Toolchain uses the `manual` mode, to avoid surprises. Onc
 > **One does not simply remove artifacts from Maven Central**
 
 When using the `auto` mode, you will not get a chance to look at the published artifacts before they are released to the public and set in stone in Maven Central. If there is a mistake in your publication, you will not be able to remove artifacts from Maven Central, because Sonatype has a strict policy about this.
+
+### Notifying klibs.io
+
+If you are publishing Kotlin Multiplatform modules, you can make sure developers can easily find and use your library by setting `settings.publishing.mavenCentral.notifyKlibsIo: true`. This will automatically notify [klibs.io](https://klibs.io) about your publication, so your project can be listed on the platform without waiting for the regular Maven Central scan.
+
+Example configuration:
+
+```yaml
+settings:
+  publishing:
+    mavenCentral:
+      enabled: true
+      notifyKlibsIo: true
+```
+
+You can check the indexing status of your library on klibs.io by visiting `https://klibs.io/package/<GROUP\_ID>/<ARTIFACT\_ID>/<VERSION>/status`. Note that for your artifacts to be indexed, they must meet the [klibs.io criteria](https://klibs.io/faq#how-do-i-add-a-project).
+
+> **Don't forget to release your artifacts**
+
+If you are using the default `manual` publishing mode, you must later confirm the publication on the [Maven Central Publisher Portal](https://central.sonatype.com/publishing/deployments) for it to be released. If you don't do it within **4 days**, klibs.io will treat the notification as invalid and will not process it.
+
+By default, notifications are sent to the `https://api.klibs.io/notify/artifacts` endpoint. If you need to use a different URL, you can override it by setting the `KOTLIN\_TOOLCHAIN\_KLIBS\_IO\_API\_URL` environment variable.
 
 1. You can learn more about them [on the official website](https://central.sonatype.org/publish/requirements/) ↩
 2. By default, the Kotlin Toolchain publishes the checksums required by Maven Central (`md5` and `sha1`) for each artifact. You can customize this list using `settings.publishing.checksums`, with any combination of `md5`, `sha1`, `sha256`, and `sha512`. ↩

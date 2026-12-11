@@ -9,6 +9,7 @@ dependencies:
   - $libs.kotlinx.datetime
   # Ktor logs through SLF4J; a no-op provider keeps the test output readable
   - $libs.slf4j.nop
+  - $kotlin.serialization.json
 
 settings:
   ktor:
@@ -18,7 +19,7 @@ settings:
     # have to be one version, or a toolchain upgrade splits them silently.
     version: 3.6.0
   kotlin:
-    serialization: json
+    serialization: enabled
   jvm:
     # Stated rather than left to detection. The toolchain auto-detects a `main` only in a file
     # named `main.kt`; this one is `DemoServer.kt`.

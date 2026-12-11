@@ -1,4 +1,4 @@
-<!-- Generated from https://kotlin-toolchain.org/0.13/user-guide/advanced/java-annotation-processing/ (v0.13) on 2026-10-01. Do not edit; re-run fetch_docs.py. -->
+<!-- Generated from https://kotlin-toolchain.org/latest/user-guide/advanced/java-annotation-processing/ (v0.14) on 2026-12-11. Do not edit; re-run fetch_docs.py. -->
 
 # Java annotation processing
 
@@ -14,7 +14,7 @@ settings:
 
 This option is only available for java or android modules (it's a platform-specific).
 
-As with KSP, it's possible to reference a local Kotlin module as a processor. See the [KSP section](../ksp/#using-your-own-local-ksp-processor) for more information. Using library catalog entry is also supported.
+As with KSP, it's possible to reference a local Kotlin module as a processor. See the [KSP section](../../builtin-tech/ksp/#using-your-own-local-ksp-processor) for more information. Using library catalog entry is also supported.
 
 Some annotation processors can be customized by passing options. You can pass these options using the `processorOptions` map:
 

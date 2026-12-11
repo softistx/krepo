@@ -1,4 +1,4 @@
-<!-- Generated from https://kotlin-toolchain.org/0.13/user-guide/product-types/wasm-js-app/ (v0.13) on 2026-10-01. Do not edit; re-run fetch_docs.py. -->
+<!-- Generated from https://kotlin-toolchain.org/latest/user-guide/product-types/wasm-js-app/ (v0.14) on 2026-12-11. Do not edit; re-run fetch_docs.py. -->
 
 # Kotlin/Wasm web application
 

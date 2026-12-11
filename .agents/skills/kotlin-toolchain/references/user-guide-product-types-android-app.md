@@ -1,4 +1,4 @@
-<!-- Generated from https://kotlin-toolchain.org/0.13/user-guide/product-types/android-app/ (v0.13) on 2026-10-01. Do not edit; re-run fetch_docs.py. -->
+<!-- Generated from https://kotlin-toolchain.org/latest/user-guide/product-types/android-app/ (v0.14) on 2026-12-11. Do not edit; re-run fetch_docs.py. -->
 
 # Android application
 
@@ -163,7 +163,7 @@ You can create a `proguard-rules.pro` file in the module folder to add custom ru
 
 It is automatically used by the Kotlin Toolchain if present.
 
-An example of how to add custom R8 rules can be found [in the android-app module](https://github.com/JetBrains/kotlin-toolchain/tree/release/0.13/examples/compose-multiplatform/android-app/proguard-rules.pro) of the `compose-multiplatform` example project.
+An example of how to add custom R8 rules can be found [in the android-app module](https://github.com/JetBrains/kotlin-toolchain/tree/release/0.15/examples/compose-multiplatform/android-app/proguard-rules.pro) of the `compose-multiplatform` example project.
 
 ## Signing
 
@@ -216,46 +216,7 @@ You can also pass in these details to `generate-keystore` as command line argume
 
 ## Publishing
 
-Publish an `android/app` module to Google Play as a signed Android App Bundle (AAB). You need a Google Play Console developer account.
-
-### Configure the application
-
-Set a unique application ID and an initial version in `android-app/module.yaml`:
-
-android-app/module.yaml
-
-```yaml
-product: android/app
-
-settings:
-  android:
-    applicationId: com.example.myapp
-    versionCode: 1
-    versionName: "1.0"
-```
-
-The `applicationId` uniquely identifies the application in Google Play and cannot be changed after you upload the first artifact.
-
-Before uploading the application:
-
-1. Prepare signing: create `android-app/keystore.properties` and generate the upload key in `android-app/release.keystore`.
-2. Package the application with `kotlin package -m android-app`. This produces a signed release AAB and prints its path. Use that AAB for the upload.
-
-### Upload the bundle
-
-If you haven't created the application yet, open [Google Play Console](https://play.google.com/console/) and select **Create app** to set it up before uploading your first bundle.
-
-Open the application in Google Play Console, go to **Test and release**, and select the appropriate testing or production track. Create a release and upload the generated `.aab` file.
-
-Google Play validates and processes the bundle before making the release available to testers or users.
-
-> **For future uploads**
-
-Increase `versionCode` in `android-app/module.yaml` before every new upload: Google Play rejects bundles with a previously used version code. Update the user-facing `versionName` when publishing a new application version.
-
-### Build from IntelliJ IDEA or Android Studio
-
-Generating a signed bundle from **Build | Generate Signed App Bundle or APK** is not supported for Kotlin Toolchain projects yet. Use the Kotlin CLI to create the AAB.
+See the [Publishing an Android application](../../publishing/android-application/) guide to publish your application to Google Play.
 
 ## Parcelize
 
@@ -316,6 +277,18 @@ settings:
       enabled: true
       additionalAnnotations: [ com.example.MyParcelize ]
 ```
+
+## Core library desugaring
+
+Java 8+ APIs, such as `java.time` or `java.util.stream`, are not available on older Android versions. [Core library desugaring](https://developer.android.com/studio/write/java8-support) makes them available by rewriting their usages to a backported implementation bundled into the app. Enable it as follows:
+
+```yaml
+settings:
+  android:
+    desugaring: enabled
+```
+
+The bundled [desugar\_jdk\_libs](https://github.com/google/desugar_jdk_libs) library can be replaced with the `library` option, see the [settings reference](../../../reference/module/#settingsandroiddesugaring) for details. In libraries, enabling desugaring also declares the requirement for the applications that consume them, so those applications are asked to enable desugaring as well.
 
 ## Google Services and Firebase
 

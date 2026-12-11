@@ -1,10 +1,10 @@
-<!-- Generated from https://kotlin-toolchain.org/0.13/user-guide/advanced/ksp/ (v0.13) on 2026-10-01. Do not edit; re-run fetch_docs.py. -->
+<!-- Generated from https://kotlin-toolchain.org/latest/user-guide/builtin-tech/ksp/ (v0.14) on 2026-12-11. Do not edit; re-run fetch_docs.py. -->
 
 # Kotlin Symbol Processing (KSP)
 
 [Kotlin Symbol Processing](https://kotlinlang.org/docs/ksp-overview.html) is a tool that allows feeding Kotlin source code to *processors*, which can in turn use this information to generate code, classes, or resources, for instance. The Kotlin Toolchain provides built-in support for KSP.
 
-Some popular libraries also include a KSP processor to enhance their capabilities, such as [Room](https://developer.android.com/jetpack/androidx/releases/room) or [Moshi](https://github.com/square/moshi#codegen).
+Some popular libraries also include a KSP processor to enhance their capabilities, such as [Room](room/) or [Moshi](https://github.com/square/moshi#codegen).
 
 > **Info**
 

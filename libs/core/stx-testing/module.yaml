@@ -16,6 +16,7 @@ dependencies:
   - $libs.testcontainers.kafka: exported
   - $libs.testcontainers.postgresql: exported
   - $libs.testcontainers.mysql: exported
+  - $kotlin.serialization.json
 
 test-dependencies:
   - $libs.kotest.runner.junit5
@@ -25,6 +26,12 @@ test-dependencies:
   - $libs.slf4j.nop
 
 settings:
+  internal:
+    # kafka-clients 4.4.0 pulls lz4-java 1.11.2, whose Gradle variants declare capabilities, which
+    # the toolchain cannot resolve yet (KTC-5532). 0.13 skipped it silently; 0.14 reports it
+    # (KTC-6037). Nothing here compresses with LZ4, and the POM keeps the transitive for consumers.
+    excludeDependencies:
+      - at.yawk.lz4:lz4-java
   kotlin:
     # springConfigurationDocs reads a module's Spring metadata JSON with kotlinx
-    serialization: json
+    serialization: enabled

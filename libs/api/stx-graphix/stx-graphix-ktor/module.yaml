@@ -13,6 +13,7 @@ dependencies:
   # runtime classpath of every application that installs it — and exported, because resolving what
   # was registered is the point.
   - $libs.ktor.server.di: exported
+  - $kotlin.serialization.json
 
 test-dependencies:
   - $ktor.server.testHost
@@ -27,4 +28,4 @@ settings:
     enabled: true
     version: 3.6.0
   kotlin:
-    serialization: json
+    serialization: enabled

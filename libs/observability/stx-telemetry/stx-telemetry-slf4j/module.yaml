@@ -9,6 +9,7 @@ dependencies:
   - //libs/observability/stx-telemetry/stx-telemetry: exported
   # This module *implements* SLF4J's provider SPI, so the API is part of its surface
   - $libs.slf4j.api: exported
+  - $kotlin.serialization.json
 
 test-dependencies:
   - $libs.kotest.runner.junit5
@@ -17,4 +18,4 @@ test-dependencies:
 
 settings:
   kotlin:
-    serialization: json
+    serialization: enabled

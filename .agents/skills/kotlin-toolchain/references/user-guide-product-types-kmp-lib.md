@@ -1,4 +1,4 @@
-<!-- Generated from https://kotlin-toolchain.org/0.13/user-guide/product-types/kmp-lib/ (v0.13) on 2026-10-01. Do not edit; re-run fetch_docs.py. -->
+<!-- Generated from https://kotlin-toolchain.org/latest/user-guide/product-types/kmp-lib/ (v0.14) on 2026-12-11. Do not edit; re-run fetch_docs.py. -->
 
 # - Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.             Kotlin Multiplatform library
 
@@ -47,4 +47,4 @@ Read more about multiplatform topics in the general [Multiplatform modules](../.
 
 ## Publishing
 
-The `kotlin publish <repository>` command can be used to publish the library to a Maven repository. Read more about this in the [publishing](../../publishing/) guide.
+The `kotlin publish <repository>` command can be used to publish the library to a Maven repository. Read more about this in the [publishing](../../publishing/libraries/) guide.

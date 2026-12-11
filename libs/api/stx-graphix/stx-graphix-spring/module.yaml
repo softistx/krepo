@@ -15,6 +15,7 @@ dependencies:
   # Spring binds Kotlin configuration properties through the primary constructor only when reflect
   # is present — the same line stx-spring-boot carries, for the same reason.
   - $libs.kotlin.reflect
+  - $kotlin.serialization.json
 
 test-dependencies:
   # ConfigurationDocsTest reads the metadata and the reference page through springConfigurationDocs
@@ -28,4 +29,4 @@ test-dependencies:
 settings:
   springBoot: enabled
   kotlin:
-    serialization: json
+    serialization: enabled

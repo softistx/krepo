@@ -93,4 +93,4 @@ settings:
         - jakarta.persistence.Embeddable
     # Nothing in `src/` is @Serializable — the mapper resolves a serializer reflectively — but the
     # fixtures the JSON specs store are, and module settings cover `test/` as noArg and allOpen do.
-    serialization: json
+    serialization: enabled

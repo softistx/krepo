@@ -16,18 +16,18 @@ Compose Multiplatform moves faster than memory does.
 ## What this repo verified against the CLI
 
 Measured on toolchain 0.12.0, Compose 1.11.1, on Linux x86_64, re-checked on 0.12.2, and the
-version facts below re-measured on **0.13.0**. Re-check after a toolchain bump.
+version facts below re-measured on **0.14.1** (the default Compose is still 1.12.1 there). Re-check after a toolchain bump.
 
 **This repo pins Compose and does not follow the toolchain's default.**
 `libs/ui/stx-material` and the `examples/material-demo` modules pin `settings.compose.version:
 1.12.0`. The default was 1.11.1 on 0.12.0 and 0.12.2, so the pin sat *ahead* of it for the 1.12
-expressive APIs; on 0.13.0 the default is **1.12.1**, now one patch *ahead of the pin*. Measured
+expressive APIs; on 0.13.0 and 0.14.1 the default is **1.12.1**, now one patch *ahead of the pin*. Measured
 with `kotlin show settings` on a module that sets no version. So **raising the toolchain does not
 move Compose here** in either direction — moving the pin is a change to what `stx-material`
 publishes, made on its own and with its own changeset.
 
 - **A Mac builds the Apple targets only with the full Xcode selected.** With `xcode-select -p` on
-  the Command Line Tools, `./kotlin build` fails — on 0.13.0 up front in `xcodeEnvironment`, on
+  the Command Line Tools, `./kotlin build` fails — on 0.13.0 and 0.14.1 up front in `xcodeEnvironment`, on
   0.12.2 later while linking the iOS test binary. `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`
   fixes it per command; AGENTS.md's *Toolchain wrapper* has both errors.
 
