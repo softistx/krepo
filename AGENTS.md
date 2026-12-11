@@ -547,6 +547,18 @@ integration beside its library, the five Ktor examples and `server/oauth` — an
 
 A compiler plugin is tied to the compiler, and a bump can break it where no source changed. 0.13.0's Kotlin 2.4.20 failed `server/oauth` inside the Koin compiler plugin 1.1.0 — an `IrGenerationExtensionException` on a removed `getValueArgument` overload, preceded by Koin's own warning that 2.4.20 is newer than it was tested on. `koin-compiler` 1.2.1 fixed that, and Kotlin 2.5.0 broke 1.2.4 the same way (`NoSuchMethodError IrUtilsKt.hasDefaultValue`) with only a beta supporting it, so `server/oauth` now wires Koin with the DSL and no compiler plugin is used. Read that warning as the failure's first line, not as noise.
 
+**No third-party compiler plugin or KSP processor in a published module** (owner, 2026-12-11).
+The core stack stays: what JetBrains ships with or for the compiler — kotlinx (serialization,
+coroutines, rpc…), Ktor, Compose, and the `allOpen`/`noArg` plugins `stx-jpa` and
+`stx-workflow-db` need — moves in step with Kotlin and is used freely. A plugin or processor from
+anyone else hooks into compiler internals that change with every Kotlin release, and Koin's broke
+two bumps in a row, so a module under `libs/` reaches that library through its runtime API instead
+(Koin's DSL, not its annotations). Behind the `stx-*` wrappers a library that keeps breaking is
+replaced in one place, and only then does an in-house replacement for a small brick make sense —
+never in-house by principle. An example may show a consumer's choice: `examples/demo-client` runs
+`ktorfit-ksp` because the OpenAPI generator's Ktorfit client needs it, and that client stays a
+consumer's option, not a dependency of any family.
+
 ## Coroutine-first Kotlin
 
 Every library here wraps a blocking, callback-driven Java client. The shape that keeps working is
