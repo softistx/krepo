@@ -27,7 +27,7 @@ test-dependencies:
 settings:
   ktor:
     enabled: true
-    version: 3.6.0
+    version: 3.6.2
   kotlin:
     serialization: enabled
     # Hibernate instantiates entities reflectively and subclasses them for lazy proxies. Any module

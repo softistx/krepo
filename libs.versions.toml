@@ -27,9 +27,9 @@ kotlinx-coroutines = "1.11.0"
 coreKtx = "1.19.1"
 junit = "4.13.2"
 espressoCore = "3.7.0"
-lifecycleRuntimeKtx = "2.11.0"
+lifecycleRuntimeKtx = "2.11.1"
 activityCompose = "1.13.0"
-androidx-biometric = "1.4.0-alpha07"
+androidx-biometric = "1.4.0"
 androidx-test-junit = "1.3.0"
 kodein = "7.33.0"
 apollo = "5.2.0"
@@ -38,10 +38,10 @@ work = "2.12.0"
 # Follows the toolchain's serialization default (`./kotlin show settings -m stx-common`) and moves
 # with the toolchain, as the Ktor pin does.
 kotlinx-serialization = "1.11.0"
-material3 = "1.4.0"
+material3 = "1.5.0"
 datastore = "1.3.0"
 # Coil 3 is the Compose Multiplatform line (android, jvm, ios).
-coil3 = "3.6.3"
+coil3 = "3.7.0"
 # Material 3 for Compose Multiplatform. **Not `$compose.material3`**, which the toolchain cannot
 # resolve for Compose 1.12.0: it guesses 1.11.0-alpha07 and warns that it is guessing, and the build
 # only ends up on the right jar because window-size-class and adaptive-navigation-suite below are
@@ -56,48 +56,48 @@ compose-multiplatform-adaptive = "1.3.0"
 compose-multiplatform-nav3 = "1.2.0"
 material-kolor = "5.0.1"
 
-ktor = "3.6.0"
-logback = "1.6.6"
-mongodb = "5.13.0"
-swagger-parser = "2.1.48"
+ktor = "3.6.2"
+logback = "1.6.8"
+mongodb = "5.17.0"
+swagger-parser = "2.1.49"
 kotlinpoet = "2.4.0"
 ktorfit = "2.7.5"
 koin = "4.2.2"
-koin-compiler = "1.2.1"
-kotest = "6.2.6"
+koin-compiler = "1.2.4"
+kotest = "6.2.7"
 testcontainers = "2.0.5"
 # 7.8+ removes exported coroutine range methods, so the move waits for a breaking release of stx-redis.
 lettuce = "7.7.0.RELEASE"
-minio = "9.0.3"
+minio = "9.0.4"
 kafka = "4.4.0"
-amqp-client = "5.37.0"
-hibernate-reactive = "4.5.12.Final"
+amqp-client = "5.38.0"
+hibernate-reactive = "4.5.15.Final"
 # What hibernate-reactive-core 4.5.12.Final resolves for each of these. All three have to move with
 # it: a mismatched pair fails at runtime with a driver or a provider it cannot find, not at build
 # time.
 vertx = "5.1.10"
-hibernate-orm = "7.4.13.Final"
+hibernate-orm = "7.4.15.Final"
 jakarta-persistence = "3.2.0"
 # Bean Validation: the reference implementation, the API an entity writes against, and the
 # expression language its default message interpolator needs at runtime.
-hibernate-validator = "9.1.5.Final"
+hibernate-validator = "9.2.0.Final"
 jakarta-validation = "3.1.1"
 expressly = "6.0.0"
 # Classpath scanning, for `Jpa.scan`. Kotest pulls an older classgraph too; resolution moves it up to
 # this one, so a test run carries one (stx-jpa's kotest specs run on it).
-classgraph = "6.0.0"
+classgraph = "6.0.3"
 # `@Language`, so the IDE injects HQL and SQL into the query strings. Compile-only on stx-jpa;
 # 26.1.0 is the current line and still owns `org.intellij.lang.annotations.Language`.
 jetbrains-annotations = "26.1.0"
-spring = "7.0.10"
+spring = "7.1.0"
 # Object diffing for the stx-spring-boot Mongo audit trail: it compares the previous stored state
 # with the one just saved and reports the changed properties, which is the whole reason that trail is
 # more than a copy of the document. Compile-only in stx-spring-boot — nothing else has it on a
 # classpath.
-javers = "7.11.9"
-jackson = "3.2.4"
-graphql-java = "26.1"
-dgs-codegen = "8.7.0"
+javers = "7.13.2"
+jackson = "3.3.0"
+graphql-java = "26.2"
+dgs-codegen = "8.9.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -128,8 +128,8 @@ compose-multiplatform-adaptive-navigation-suite = { module = "org.jetbrains.comp
 jetbrains-navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "compose-multiplatform-nav3" }
 compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
 androidx-animation = { module = "androidx.compose.animation:animation" }
-androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version = "2.10.0" }
-androidx-paging = { module = "androidx.paging:paging-compose", version = "3.5.1" }
+androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version = "2.10.2" }
+androidx-paging = { module = "androidx.paging:paging-compose", version = "3.5.3" }
 graphics-shapes = { module = "androidx.graphics:graphics-shapes", version = "1.1.0" }
 
 datastore = { module = "androidx.datastore:datastore", version.ref = "datastore" }
@@ -178,8 +178,8 @@ koin-logger-slf4j = { module = "io.insert-koin:koin-logger-slf4j", version.ref =
 # resolves to nothing — so it is named here like any other coordinate, on the `ktor` version.
 ktor-server-di = { module = "io.ktor:ktor-server-di", version.ref = "ktor" }
 
-slf4j-api = { module = "org.slf4j:slf4j-api", version = "2.0.18" }
-slf4j-nop = { module = "org.slf4j:slf4j-nop", version = "2.0.18" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version = "2.0.20" }
+slf4j-nop = { module = "org.slf4j:slf4j-nop", version = "2.0.20" }
 logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
 kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
 
@@ -199,9 +199,9 @@ spring-webflux = { module = "org.springframework:spring-webflux", version.ref = 
 # com.fasterxml.jackson.core, per jackson-databind's own POM. The Kotlin module pulls databind.
 jackson-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
 # DGS Kotlin types annotate properties with this; Jackson 3's databind still reads it.
-jackson-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations", version = "2.22" }
+jackson-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations", version = "2.23" }
 
-kotlin-css = { module = "org.jetbrains.kotlin-wrappers:kotlin-css", version = "2026.8.5" }
+kotlin-css = { module = "org.jetbrains.kotlin-wrappers:kotlin-css", version = "2026.12.1" }
 
 kotlinx-coroutines-reactive = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-reactive", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-reactor = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-reactor", version.ref = "kotlinx-coroutines" }
@@ -225,8 +225,8 @@ mongodb-bsonx = { module = "org.mongodb:bson-kotlinx", version.ref = "mongodb" }
 mongodb-driver-reactivestreams = { module = "org.mongodb:mongodb-driver-reactivestreams", version.ref = "mongodb" }
 rxrelay = { module = "com.jakewharton.rxrelay3:rxrelay", version = "3.0.1" }
 kasechange = { module = "net.pearx.kasechange:kasechange", version = "1.4.1" }
-mail = { module = "org.simplejavamail:simple-java-mail", version = "9.3.2" }
-spring-security-crypto = { module = "org.springframework.security:spring-security-crypto", version = "7.1.1" }
+mail = { module = "org.simplejavamail:simple-java-mail", version = "9.3.11" }
+spring-security-crypto = { module = "org.springframework.security:spring-security-crypto", version = "7.2.0" }
 javers-core = { module = "org.javers:javers-core", version.ref = "javers" }
 commons-logging = { module = "commons-logging:commons-logging", version = "1.4.0" }
 
@@ -276,7 +276,7 @@ jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "j
 kafka-clients = { module = "org.apache.kafka:kafka-clients", version.ref = "kafka" }
 amqp-client = { module = "com.rabbitmq:amqp-client", version.ref = "amqp-client" }
 
-nimbus-jose-jwt = { module = "com.nimbusds:nimbus-jose-jwt", version = "10.9.1" }
+nimbus-jose-jwt = { module = "com.nimbusds:nimbus-jose-jwt", version = "10.11.1" }
 icu4j = { module = "com.ibm.icu:icu4j", version = "78.3" }
 # ---- This repository's own artifacts -------------------------------------------------------------
 # The examples depend on these as *published* coordinates rather than as `//libs/...` modules, so

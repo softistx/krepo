@@ -49,6 +49,6 @@ settings:
       - at.yawk.lz4:lz4-java
   ktor:
     enabled: true
-    version: 3.6.0
+    version: 3.6.2
   kotlin:
     serialization: enabled

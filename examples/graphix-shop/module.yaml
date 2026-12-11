@@ -22,7 +22,7 @@ test-dependencies:
 settings:
   ktor:
     enabled: true
-    version: 3.6.0
+    version: 3.6.2
   kotlin:
     serialization: enabled
   jvm:
