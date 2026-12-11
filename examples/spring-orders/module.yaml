@@ -54,6 +54,7 @@ dependencies:
   # the Mongo coroutine driver, so an application that wants no telemetry in a database must not ship
   # one merely because the auto-configuration knows how to use it. This is the application adding it.
   - $libs.stx.telemetry.mongo
+  - $kotlin.serialization.json
 
 test-dependencies:
   # The MongoDB the specs drive the whole application against: `MONGO_TEST_URI` when the workspace's
@@ -104,7 +105,7 @@ settings:
   # and `@Component` classes need not be written `open` — and `-java-parameters`.
   springBoot: enabled
   kotlin:
-    serialization: json
+    serialization: enabled
   jvm:
     # Stated rather than left to detection. The toolchain auto-detects a `main` only in a file named
     # `main.kt`; this one is `OrdersApplication.kt`, because a Spring Boot application is named after

@@ -1,29 +1,10 @@
-<!-- Generated from https://kotlin-toolchain.org/0.13/cli/ (v0.13) on 2026-10-01. Do not edit; re-run fetch_docs.py. -->
+<!-- Generated from https://kotlin-toolchain.org/latest/cli/ (v0.14) on 2026-12-11. Do not edit; re-run fetch_docs.py. -->
 
 # Kotlin CLI
 
-The Kotlin CLI is a command-line tool to build, run, test, and package your project without an IDE. It is useful both locally and in CI/CD pipelines.
+The Kotlin CLI is a command-line tool to build, run, test, package, and publish your projects without an IDE. It is useful both locally and in CI/CD pipelines.
 
 ## Installation
-
-Install the Kotlin CLI using one of the methods below. After installation, the `kotlin` command will be available on your `PATH`.
-
-### via SDKMAN
-
-```
-sdk update
-sdk install kotlintoolchain
-```
-
-> **Note**
-
-The first time you run the Kotlin CLI, it will take some time to download the Kotlin Toolchain distribution. Subsequent runs will be faster, as the downloaded files will be cached locally.
-
-If you just installed via the script, restart your shell (or run `export PATH="$HOME/.local/bin:$PATH"` on Linux/macOS) before using `kotlin`.
-
-### via installer script
-
-The installer script downloads the Kotlin CLI wrapper and places it in `~/.local/bin` (on Linux and macOS) or an equivalent location on Windows. It also updates your shell profile to add that directory to your `PATH`, if needed.
 
 Linux /
 
@@ -35,13 +16,27 @@ Windows
 curl -fsSL https://kotl.in/install.sh | sh
 ```
 
+The installer script downloads the Kotlin CLI, places it in `~/.local/bin`, and ensures it's on your `PATH`. No `sudo` required. You can review [the installer script](https://kotl.in/install.sh) before running it.
+
 ```
 powershell -ExecutionPolicy ByPass -c "irm 'https://kotl.in/install.ps1' | iex"
 ```
 
-**IntelliJ IDEA can take care of this for you**
+The installer script downloads the Kotlin CLI, places it in `~/.local/bin`, and ensures it's on your `PATH`. No `sudo` required. You can review [the installer script](https://kotl.in/install.ps1) before running it.
 
-New projects created using the IntelliJ IDEA wizard will already contain the [wrapper scripts](provisioning/#whats-the-wrapper-script). Also, if you create a `module.yaml` file in a blank project, IntelliJ IDEA will offer to set up the wrapper scripts for you. In that case, you can use `./kotlin` from the project root without a global installation.
+> **Note**
+
+The first time you run the Kotlin CLI, it will take some time to download the Kotlin Toolchain distribution. Subsequent runs will be faster, as the downloaded files will be cached locally.
+
+### Alternative: use SDKMAN
+
+If you already have SDKMAN installed, you can use it to install the CLI:
+
+```
+sdk selfupdate
+sdk update
+sdk install kotlintoolchain
+```
 
 ## Exploring Kotlin CLI commands
 
@@ -54,7 +49,7 @@ kotlin build --help # shows the options for the 'build' command specifically
 
 Here are the most commonly used commands:
 
-- `kotlin init` to create a new Kotlin project
+- `kotlin new` to create a new Kotlin project
 - `kotlin build` to compile and link all code in the project
 - `kotlin run` to run your application
 - `kotlin test` to run tests in the project
@@ -64,7 +59,7 @@ Here are the most commonly used commands:
 
 > **Try it out!**
 
-Create a new project using the `kotlin init` command and select the *JVM console application* template.
+Create a new project using the `kotlin new` command and select the *JVM console application* template.
 
 Then build and run the application using `kotlin run`.
 

@@ -1,13 +1,13 @@
-<!-- Generated from https://kotlin-toolchain.org/0.13/getting-started/ (v0.13) on 2026-10-01. Do not edit; re-run fetch_docs.py. -->
+<!-- Generated from https://kotlin-toolchain.org/latest/getting-started/ (v0.14) on 2026-12-11. Do not edit; re-run fetch_docs.py. -->
 
 # Getting started
 
 Ready to try the Kotlin Toolchain? Choose the right approach for you:
 
-- [Examples on GitHub](https://github.com/JetBrains/kotlin-toolchain/tree/release/0.13/examples)  Look at complete example projects, and get inspired.
+- [Examples on GitHub](https://github.com/JetBrains/kotlin-toolchain/tree/release/0.15/examples)  Look at complete example projects, and get inspired.
 - [Tutorial](tutorial/)  Create a project from the ground up, step-by-step.
 - [User guide](../user-guide/)  Learn about the Kotlin Toolchain concepts, or deepen your knowledge about specific topics.
-- Start from a template project  Use `./kotlin init` from the [CLI](../cli/#installation), or create a new Kotlin project in IntelliJ IDEA.
+- Start from a template project  Use `kotlin init` from the [CLI](../cli/#installation), or create a new Kotlin project in IntelliJ IDEA.
 
 > **Good tooling rocks!**
 

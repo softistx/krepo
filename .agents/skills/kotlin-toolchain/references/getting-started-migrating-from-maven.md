@@ -1,4 +1,4 @@
-<!-- Generated from https://kotlin-toolchain.org/0.13/getting-started/migrating-from-maven/ (v0.13) on 2026-10-01. Do not edit; re-run fetch_docs.py. -->
+<!-- Generated from https://kotlin-toolchain.org/latest/getting-started/migrating-from-maven/ (v0.14) on 2026-12-11. Do not edit; re-run fetch_docs.py. -->
 
 # Migrating from Maven
 
@@ -24,9 +24,13 @@ Windows
 curl -fsSL https://kotl.in/install.sh | sh
 ```
 
+The installer script downloads the Kotlin CLI, places it in `~/.local/bin`, and ensures it's on your `PATH`. No `sudo` required. You can review [the installer script](https://kotl.in/install.sh) before running it.
+
 ```
 powershell -ExecutionPolicy ByPass -c "irm 'https://kotl.in/install.ps1' | iex"
 ```
+
+The installer script downloads the Kotlin CLI, places it in `~/.local/bin`, and ensures it's on your `PATH`. No `sudo` required. You can review [the installer script](https://kotl.in/install.ps1) before running it.
 
 Then run:
 

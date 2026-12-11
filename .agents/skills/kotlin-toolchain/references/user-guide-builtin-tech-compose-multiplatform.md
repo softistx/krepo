@@ -1,4 +1,4 @@
-<!-- Generated from https://kotlin-toolchain.org/0.13/user-guide/builtin-tech/compose-multiplatform/ (v0.13) on 2026-10-01. Do not edit; re-run fetch_docs.py. -->
+<!-- Generated from https://kotlin-toolchain.org/latest/user-guide/builtin-tech/compose-multiplatform/ (v0.14) on 2026-12-11. Do not edit; re-run fetch_docs.py. -->
 
 # - Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.                    Compose Multiplatform
 
@@ -40,7 +40,7 @@ dependencies:
 
 settings:
   android:
-    namespace: com.example.app
+    applicationId: com.example.app
   compose: enabled # (2)!
 ```
 
@@ -161,7 +161,7 @@ settings:
 
  This will make the generated accessors and the `Res` class `public`.
 
-## - Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.          Compose Hot Reload (experimental)
+## - Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.          Compose Hot Reload
 
 The Kotlin Toolchain supports [Compose Hot Reload](https://github.com/JetBrains/compose-hot-reload), allowing you to see UI changes in real-time without restarting the application. This significantly improves the developer experience by shortening the feedback loop during UI development.
 
@@ -173,32 +173,41 @@ IntelliJ IDEA
 
 CLI
 
-To run your application with Compose Hot Reload, simply select the *Run with Compose Hot Reload* option from the IDE:
+To run your application with Compose Hot Reload, simply run your app from the IDE:
 
-**I don't have this option, please help!**
+**My application doesn't start in the Hot Reload mode, please help!**
 
 Make sure that:
 
 - you have installed and enabled the [Kotlin Toolchain IDEA plugin](https://plugins.jetbrains.com/plugin/31850-kotlin-toolchain)
 - your module has the `jvm` target (`jvm/app` product type, or a library module with `jvm` platform)
 
+**How do I run my app without the Hot Reload mode in the IDE?**
+
+Modify the run configuration by removing the "Compose Hot Reload" option:
+
 In this mode, IDEA will recompile and hot-reload your application based on file system changes.
 
-To run your application with Compose Hot Reload from the [command line](../../../cli/), use the `--compose-hot-reload` flag:
+If your JVM application has Compose enabled, you can simply run it from the [command line](../../../cli/) with the `kotlin run` command.
+
+It is equivalent to running it with the `--compose-hot-reload` flag:
 
 ```bash
 ./kotlin run --compose-hot-reload
 ```
 
-> **No file-system watch**
+If you want to run it without Compose Hot Reload, use the `--no-compose-hot-reload` flag:
 
-At the moment, the Kotlin CLI doesn't watch the file system for changes, so the only way to reap the benefits of Compose Hot Reload is to run the application from the IDE.
+```bash
+./kotlin run --no-compose-hot-reload
+```
 
 When you run your application with Compose Hot Reload enabled:
 
 - The Kotlin Toolchain automatically downloads and runs [JetBrains Runtime](https://github.com/JetBrains/JetBrainsRuntime) to maximize hot-swap capabilities
 - The Java agent for Compose Hot Reload is attached during execution
 - A small Compose Hot Reload devtools icon appears next to the application window, indicating that the feature is active
+- A file watcher is attached to detect changes in your source files and automatically recompile the application
 
 ### Hot-run specific components
 
@@ -242,6 +251,29 @@ fun MyComponentWithParams(title: String, description: String) {
     // Your composable code here
 }
 ```
+
+### Connect an AI agent
+
+Compose Hot Reload provides an [MCP](https://modelcontextprotocol.io) server that lets an AI agent inspect the composables of the running application (including screenshots of them), trigger hot reloads, and interact with the UI by triggering actions such as button clicks, typing text, and scrolling. This is much faster than taking OS screenshots of the desktop app or using mobile simulators.
+
+Start your application with `./kotlin run --compose-hot-reload` (or the *Run with Compose Hot Reload* option in the IDE), and configure your agent to launch the MCP server with the `compose-hot-reload-mcp-server` command. Most agents read this configuration from an `.mcp.json` file in the project root:
+
+```json
+{
+  "mcpServers": {
+    "Compose Hot Reload": {
+      "command": "./kotlin",
+      "args": [
+        "compose-hot-reload-mcp-server"
+      ]
+    }
+  }
+}
+```
+
+> **Note**
+
+The MCP server requires Compose Hot Reload `1.2.0` or later. It finds the running application via the build directory, so if you customize it, use the same build directory for `run --compose-hot-reload`.
 
 ### Custom Compose Hot Reload version
 

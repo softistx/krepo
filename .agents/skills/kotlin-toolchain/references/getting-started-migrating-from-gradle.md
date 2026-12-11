@@ -1,4 +1,4 @@
-<!-- Generated from https://kotlin-toolchain.org/0.13/getting-started/migrating-from-gradle/ (v0.13) on 2026-10-01. Do not edit; re-run fetch_docs.py. -->
+<!-- Generated from https://kotlin-toolchain.org/latest/getting-started/migrating-from-gradle/ (v0.14) on 2026-12-11. Do not edit; re-run fetch_docs.py. -->
 
 # Migrating from Gradle
 
@@ -360,7 +360,7 @@ Some popular frameworks or technologies that require a Gradle plugin have a buil
 - [Compose Multiplatform](../../user-guide/builtin-tech/compose-multiplatform/)
 - [kotlinx.serialization](../../user-guide/builtin-tech/kotlinx-serialization/)
 - [kotlinx.rpc](../../user-guide/builtin-tech/kotlinx-rpc/)
-- [KSP](../../user-guide/advanced/ksp/)
+- [KSP](../../user-guide/builtin-tech/ksp/)
 - [Ktor](../../user-guide/builtin-tech/ktor/)
 - [Spring](../../user-guide/builtin-tech/spring/)
 - [Lombok](../../user-guide/builtin-tech/lombok/)
@@ -536,4 +536,4 @@ settings:
 Projects still on JUnit 4 can set `settings.junit: junit-4`, and `settings.junit: none` disables the automatic JUnit setup entirely. Read more on the [Testing](../../user-guide/testing/) page.
 
 1. The tasks in the Kotlin toolchain are internal. What you want to run is commands instead. You can use `kotlin --help` to learn about built-in commands, or run `kotlin show commands` to show the custom commands from plugins. ↩
-2. After setting up the [publishing configuration](../../user-guide/publishing/). ↩
+2. After setting up the [publishing configuration](../../user-guide/publishing/libraries/). ↩

@@ -87,6 +87,7 @@ dependencies:
   - $libs.kotest.assertions.core: compile-only
   # SpringExtension — what makes @SpringBootTest mean anything to a Kotest spec.
   - $libs.kotest.extensions.spring: compile-only
+  - $kotlin.serialization.json
 
 test-dependencies:
   # the coroutine driver at runtime, for the bridge bean's own specs
@@ -131,4 +132,4 @@ settings:
   # a @Configuration class does not have to be written `open`.
   springBoot: enabled
   kotlin:
-    serialization: json
+    serialization: enabled
