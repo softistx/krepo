@@ -149,7 +149,7 @@ The wiring is generated but installed by the consumer, because the consumer owns
 
 The skills in `.agents/skills/` carry this repo's working knowledge; use them instead of reasoning from memory:
 
-- **`kotlin-toolchain`** — manifest schema, catalog and template rules, commands, plus `references/`: a markdown cache of the full official documentation (50 pages, version recorded in `references/INDEX.md`).
+- **`kotlin-toolchain`** — manifest schema, catalog and template rules, commands, plus `references/`: a markdown cache of the full official documentation (version recorded in `references/INDEX.md`).
 - **`ktorfit`** — the Ktorfit HTTP client, including how it is wired up here through KSP alone, without its Gradle plugin.
 - **`compose-multiplatform`** — the UI stack behind `libs/ui/stx-material`: which platforms a Compose library may declare, what a non-Apple host does and does not verify, the real `$compose.*` catalog keys, and how kotest runs from a common `test/` tree. `references/` caches 67 pages of the official documentation.
 - **`material3-compose`** — the Material 3 API surface that actually compiles here. Its `references/` are *not* fetched: `$compose.material3` resolves to its own alpha version line, so the pages are generated from the resolved jar by `.agents/skills/material3-compose/scripts/extract_api.py`.
@@ -525,14 +525,14 @@ The catalog's `[bundles]` groupings map to the intended consumer surfaces of thi
 `$ktor.server.core` and the rest from the toolchain's *own* default version, which matched
 `ktor = "3.5.2"` in the catalog on 0.12.x by coincidence rather than by construction. Toolchain
 0.13.0 moved the default to 3.6.0 while the catalog was still on 3.5.2 — exactly the upgrade this
-rule was written for (the catalog has since caught up): without the pin, an artifact this repo names itself (`ktor-server-di`, on
+rule was written for (the catalog has since moved ahead of it, to 3.6.2): without the pin, an artifact this repo names itself (`ktor-server-di`, on
 `version.ref = "ktor"`) would now be a different Ktor from `ktor-server-core`. So:
 
 ```yaml
 settings:
   ktor:
     enabled: true
-    version: 3.6.0   # matches `ktor` in libs.versions.toml
+    version: 3.6.2   # matches `ktor` in libs.versions.toml
 ```
 
 `./kotlin show settings -m <module>` says which one is in force: `# module.yaml` when it is pinned,
@@ -545,7 +545,7 @@ integration beside its library, the five Ktor examples and `server/oauth` — an
 
 The catalog's `kotlin = "2.4.20"` entry is for consumers that need an explicit Kotlin version; the toolchain supplies its own compiler and stdlib (2.4.20 with CLI 0.14.1), so that entry does not control what this repo compiles with — nor what it publishes: every POM declares `kotlin-stdlib` at the toolchain's version, so a toolchain bump that moves the compiler moves that line in every family's next release. Spring Boot is the same — `springBoot: enabled` without a `version` imports the toolchain's default `spring-boot-dependencies` BOM into the POM (4.1.1 on 0.13.0 and 0.14.1, 4.1.0 on 0.12.2).
 
-A compiler plugin is tied to the compiler, and a bump can break it where no source changed. 0.13.0's Kotlin 2.4.20 failed `server/oauth` inside the Koin compiler plugin 1.1.0 — an `IrGenerationExtensionException` on a removed `getValueArgument` overload, preceded by Koin's own warning that 2.4.20 is newer than it was tested on. `koin-compiler = "1.2.1"` compiles it. Read that warning as the failure's first line, not as noise.
+A compiler plugin is tied to the compiler, and a bump can break it where no source changed. 0.13.0's Kotlin 2.4.20 failed `server/oauth` inside the Koin compiler plugin 1.1.0 — an `IrGenerationExtensionException` on a removed `getValueArgument` overload, preceded by Koin's own warning that 2.4.20 is newer than it was tested on. `koin-compiler` 1.2.1 or later compiles it. Read that warning as the failure's first line, not as noise.
 
 ## Coroutine-first Kotlin
 

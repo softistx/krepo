@@ -32,6 +32,6 @@ settings:
     enabled: true
     version: 3.6.2
   kotlin:
-    # A consumer installing this plugin needs the same block: a workflow context is @Serializable
-    # by definition, and the specs here declare one.
+    # A consumer installing this plugin needs the same block, plus `$kotlin.serialization.json` under
+    # `dependencies`: a workflow context is @Serializable by definition, and the specs here declare one.
     serialization: enabled

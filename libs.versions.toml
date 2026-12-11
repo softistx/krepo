@@ -72,7 +72,7 @@ minio = "9.0.4"
 kafka = "4.4.0"
 amqp-client = "5.38.0"
 hibernate-reactive = "4.5.15.Final"
-# What hibernate-reactive-core 4.5.12.Final resolves for each of these. All three have to move with
+# What hibernate-reactive-core 4.5.15.Final resolves for each of these. All three have to move with
 # it: a mismatched pair fails at runtime with a driver or a provider it cannot find, not at build
 # time.
 vertx = "5.1.10"

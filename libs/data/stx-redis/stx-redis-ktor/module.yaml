@@ -33,6 +33,6 @@ test-dependencies:
 settings:
   ktor:
     enabled: true
-    # Pinned to the catalog's `ktor` version rather than left to the toolchain's default, which is
-    # the same number today by coincidence.
+    # Pinned to the catalog's `ktor` version rather than left to the toolchain's default (3.6.0 on
+    # 0.14.1, behind the catalog).
     version: 3.6.2
