@@ -19,5 +19,7 @@
 ---
 
 Built with Kotlin 2.5.0 (was 2.4.20). Every POM now declares `kotlin-stdlib` 2.5.0, and the class
-files carry Kotlin 2.5 metadata, so a consumer compiles against these artifacts with Kotlin 2.4.0 or
-later (a compiler reads metadata one version ahead) and Kotlin 2.5.0 or later is recommended. No API changes.
+files carry Kotlin 2.5 metadata. A JVM or Android consumer compiles against these artifacts with
+Kotlin 2.4.0 or later, since a compiler reads metadata one version ahead. A multiplatform or iOS
+consumer of stx-material needs Kotlin 2.5.0, because a klib is not guaranteed to be readable by an
+older compiler. Kotlin 2.5.0 or later is recommended for everyone. No API changes.

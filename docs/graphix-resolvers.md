@@ -406,14 +406,20 @@ can fix it. `CancellationException` is skipped for the same reason it always is.
 `stx-graphix-koin` builds the whole schema from what Koin holds, in one call:
 
 ```kotlin
-@Singleton
 class ProductQueries(private val store: Store) : GraphixResolver {
     @QueryMapping
     suspend fun products(): List<Product> = store.all()
 }
 
+val appModule = module { singleOf(::ProductQueries) bind GraphixResolver::class }
+
 Graphix { fromKoin() }          // or, under Ktor: install(GraphQL) { schema { fromKoin() } }
 ```
+
+The `bind` is what makes the single visible to `fromKoin()`; a bare `singleOf(::ProductQueries)` is
+bound to its own class only. A `@Singleton` from koin-annotations binds the interfaces itself, but
+it needs Koin's compiler plugin, which crashes on Kotlin 2.5.0 up to its stable 1.2.4 (1.3.0 or
+later works).
 
 It collects every `GraphixResolver`, `GraphQLScalarType`, `GraphixDirective`, `GraphixCustomizer`,
 `GraphixInterceptor`, `GraphQLEngineCustomizer` and `GraphixExceptionHandler` single. `fromKoin()` is a `GraphixBuilder`
@@ -425,7 +431,7 @@ means the library ships a `@Module` the application names in `modules(…)` or r
 `@ComponentScan("com.acme.billing")`. Collection cannot register what the container was never given.
 
 **Only resolvers need the marker.** The other six are already types, so the type *is* the marker
-and a `@Singleton` binding it is found as it stands. A resolver is an ordinary class holding
+and a single bound to it (`bind GraphixInterceptor::class`, or a `@Singleton`) is found as it stands. A resolver is an ordinary class holding
 `@QueryMapping` functions, with nothing in common with the next one, and Koin — unlike Spring —
 cannot be queried by annotation: `getAll<T>()` answers *"every single bound to T"*, which is a
 question only a type can ask. Hence `GraphixResolver`, implemented rather than annotated.

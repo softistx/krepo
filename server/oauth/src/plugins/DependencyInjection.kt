@@ -13,7 +13,14 @@ import org.koin.ktor.plugin.Koin
 import org.koin.logger.slf4jLogger
 
 // The DSL rather than Koin's annotations: its compiler plugin is tied to the Kotlin compiler, and
-// no stable release of it supported Kotlin 2.5.0 when this repository moved to it.
+// no stable release of it supported Kotlin 2.5.0 when this repository moved to it. The `bind` is
+// what lets `fromKoin()` find the controller: `getAll<GraphixResolver>()` sees only what is bound
+// to that type. `OauthModuleTest` holds it.
+val oauthModule =
+    module {
+        singleOf(::PermissionController) bind GraphixResolver::class
+    }
+
 fun Application.configureDependencyInjection() {
     install(Koin) {
         environmentProperties()
@@ -23,10 +30,6 @@ fun Application.configureDependencyInjection() {
             koinToKtor()
             ktorToKoin()
         }
-        modules(
-            module {
-                singleOf(::PermissionController) bind GraphixResolver::class
-            },
-        )
+        modules(oauthModule)
     }
 }

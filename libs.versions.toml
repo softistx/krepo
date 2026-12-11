@@ -168,7 +168,6 @@ koin-androidx-compose-navigation = { module = "io.insert-koin:koin-androidx-comp
 # Versioned, unlike the two unversioned koin-androidx aliases above, which take their version
 # from whatever BOM the consuming module names.
 koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
-koin-annotations = { module = "io.insert-koin:koin-annotations", version.ref = "koin" }
 koin-ktor = { module = "io.insert-koin:koin-ktor", version.ref = "koin" }
 koin-logger-slf4j = { module = "io.insert-koin:koin-logger-slf4j", version.ref = "koin" }
 
@@ -332,7 +331,6 @@ compose = [
 	"work-runtime-ktx",
 	"koin-androidx-compose",
 	"koin-androidx-compose-navigation",
-	"koin-annotations",
 	"konform",
 	"kotlinx-rpc-krpc-client",
 	"kotlinx-rpc-krpc-ktor-client",
@@ -356,7 +354,7 @@ kotlinx = ["kotlinx-coroutines-core", "kotlinx-coroutines-reactive", "kotlinx-da
 ktor-mix = [
 	"icu4j", "spring-security-crypto", "commons-logging", "mail",
 	"mongodb-bsonx", "mongodb-driver", "mongodb-driver-extensions", "kasechange",
-	"konform", "rxrelay", "koin-ktor", "koin-logger-slf4j", "koin-annotations",
+	"konform", "rxrelay", "koin-ktor", "koin-logger-slf4j",
 ]
 
 ktor-test = ["kotlin-test-junit", "kotest-assertions-ktor", "kotest-runner-junit5", "kotest-framework-engine"]
