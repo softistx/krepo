@@ -1,5 +1,8 @@
 product: jvm/app
 
+apply:
+  - //kotlin.module-template.yaml
+
 dependencies:
   # spring-web carries the @HttpExchange annotations and HttpServiceProxyFactory
   - $libs.spring.web

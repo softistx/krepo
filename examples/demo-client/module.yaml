@@ -1,5 +1,8 @@
 product: jvm/app
 
+apply:
+  - //kotlin.module-template.yaml
+
 dependencies:
   - $libs.ktorfit.lib
   - $ktor.client.cio

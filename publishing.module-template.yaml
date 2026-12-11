@@ -7,6 +7,10 @@
 #
 # Publishing is a preview feature of the toolchain and is documented as likely to change.
 
+# Kotlin version: one template for every module, see it.
+apply:
+  - //kotlin.module-template.yaml
+
 settings:
   publishing:
     enabled: true

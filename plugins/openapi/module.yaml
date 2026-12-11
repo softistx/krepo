@@ -1,5 +1,8 @@
 product: jvm/amper-plugin
 
+apply:
+  - //kotlin.module-template.yaml
+
 dependencies:
   - //libs/api/stx-openapi-generator
   # swagger-parser logs through SLF4J; without a provider every build prints a warning

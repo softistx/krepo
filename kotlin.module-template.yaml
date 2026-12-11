@@ -1,0 +1,16 @@
+# The Kotlin compiler every module of this repository is built with.
+#
+# The toolchain's own default is the version it ships with (2.4.20 on toolchain 0.14.1), so the
+# version is set explicitly here and moves when the repository decides, not when the toolchain
+# does. `project.yaml` takes no `settings:` block, so it has to be a template, and a template cannot
+# read the catalog (`version: $libs.versions.kotlin` is rejected: "Invalid Kotlin compiler version"):
+# `libs.versions.toml`'s `kotlin` key repeats this number for the consumers that read the catalog,
+# and the two move together.
+#
+# Applied by `publishing.module-template.yaml` (every library, so every family template) and by
+# `stx-artifacts.module-template.yaml` (the examples that consume published artifacts); the
+# plugins, `server/` and the remaining examples apply it directly.
+
+settings:
+  kotlin:
+    version: 2.5.0
