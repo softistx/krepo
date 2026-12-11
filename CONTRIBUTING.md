@@ -102,7 +102,7 @@ first. Say which of the two you actually ran.
 **If you touched `scripts/`**, run both checks:
 
 ```bash
-bun run typecheck     # tsc --noEmit; bun strips types, it never checks them
+bun run typecheck     # bun check; bun strips types when it runs them
 bun test scripts/
 ```
 

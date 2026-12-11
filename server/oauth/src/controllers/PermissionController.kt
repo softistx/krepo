@@ -10,9 +10,7 @@ import com.softistx.oauth.models.Permission
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asFlow
-import org.koin.core.annotation.Singleton
 
-@Singleton
 class PermissionController : GraphixResolver {
     private val subject = MutableSharedFlow<PermissionEvent>()
 

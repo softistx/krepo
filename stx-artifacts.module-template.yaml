@@ -14,5 +14,8 @@
 # `./kotlin publish mavenLocal -m <module> --non-transitive` — because a stale artifact is exactly
 # the failure this arrangement is meant to expose, and it will expose it.
 
+apply:
+  - //kotlin.module-template.yaml
+
 repositories:
   - url: mavenLocal

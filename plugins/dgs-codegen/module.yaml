@@ -1,4 +1,7 @@
 product: jvm/amper-plugin
+
+apply:
+  - //kotlin.module-template.yaml
 description: Kotlin Toolchain adapter of Netflix DGS codegen — schema to Kotlin types at build time
 
 dependencies:

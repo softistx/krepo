@@ -119,7 +119,7 @@ Re-check this after a toolchain upgrade. A plugin cannot be enabled in its own m
 
 The wrapper scripts (`./kotlin`) pin the toolchain version per project; without them the CLI warns `Found a project.yaml ... but the wrapper script is missing` and falls back to whatever is on `PATH`. Create/refresh them with `kotlin update -c [--target-version=<v>]` and commit them, then prefer `./kotlin <command>`.
 
-The toolchain ships its own compiler and stdlib. The `kotlin = "..."` entry in the catalog is for consumers that need an explicit version — it does not decide what this repo compiles with.
+The compiler is pinned by `//kotlin.module-template.yaml` (the toolchain's own default otherwise). The catalog's `kotlin = "..."` entry repeats it for consumers and cannot drive it: `$libs.versions.kotlin` is rejected in a template.
 
 ## Reference index
 

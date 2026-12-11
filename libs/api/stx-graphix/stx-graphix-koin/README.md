@@ -5,13 +5,11 @@ Builds a `stx-graphix` schema from what a Koin container holds.
 **`io.github.softistx:stx-graphix-koin`** — [how to depend on it](../../../../docs/consuming.md).
 
 ```kotlin
-@Singleton
 class ProductQueries(private val store: Store) : GraphixResolver {
     @QueryMapping
     suspend fun products(): List<Product> = store.all()
 }
 
-@Singleton
 class Authentication : GraphixInterceptor {
     override suspend fun GraphixChain.intercept(): Flow<GraphixResult> {
         put(Caller(call.principal<UserIdPrincipal>()?.name ?: "anonymous"))
@@ -19,10 +17,20 @@ class Authentication : GraphixInterceptor {
     }
 }
 
+val appModule = module {
+    singleOf(::ProductQueries) bind GraphixResolver::class
+    singleOf(::Authentication) bind GraphixInterceptor::class
+}
+
 install(GraphQL) {
     schema { fromKoin() }
 }
 ```
+
+The `bind` is what makes `fromKoin()` find a single: `getAll<T>()` sees only what is bound to `T`,
+and a bare `singleOf(::ProductQueries)` is bound to `ProductQueries` alone. With koin-annotations a
+`@Singleton` on the class binds its interfaces for you. That path needs Koin's compiler plugin,
+which crashes on Kotlin 2.5.0 up to its stable 1.2.4; use koin-compiler 1.3.0 or later there.
 
 `fromKoin()` is a `GraphixBuilder` extension, not a plugin flag, so it is the same call under Ktor,
 under Spring, or in a plain `Graphix { }`. This module depends on `koin-core` and `stx-graphix` and
@@ -32,8 +40,8 @@ on no server.
 
 Assembling a schema asks the container *"give me every `GraphixInterceptor`"*. That is a different
 question from *"give me the `Store`"*, and most containers only answer the second. Koin answers both:
-`Koin.getAll<T>()` enumerates every single bound to `T`, and koin-annotations binds a class to the
-interfaces it implements, so a `@Singleton` needs nothing else to be found.
+`Koin.getAll<T>()` enumerates every single bound to `T`: with the DSL that is what `bind T::class`
+declares, and koin-annotations binds a `@Singleton` to the interfaces it implements on its own.
 
 ## Why a marker interface and not `@GraphQLController`
 

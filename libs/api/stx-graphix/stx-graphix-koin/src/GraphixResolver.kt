@@ -4,18 +4,22 @@ package com.softistx.graphix.koin
  * Marks a class as a Graphix resolver so [fromKoin] can find it.
  *
  * ```kotlin
- * @Singleton
  * class ProductQueries(private val store: Store) : GraphixResolver {
  *     @QueryMapping
  *     suspend fun products(): List<Product> = store.all()
  * }
+ *
+ * val appModule = module { singleOf(::ProductQueries) bind GraphixResolver::class }
  * ```
+ *
+ * The `bind` is what makes it findable: `getAll<GraphixResolver>()` sees only singles bound to this
+ * type. A `@Singleton` from koin-annotations binds it on its own, through Koin's compiler plugin
+ * (1.3.0 or later on Kotlin 2.5.0).
  *
  * **Why an interface and not an annotation.** Spring finds its controllers with
  * `getBeansWithAnnotation<GraphQLController>()`; Koin has no equivalent — a container that resolves
  * by type can only be asked for a type. `Koin.getAll<T>()` does enumerate every single bound to `T`,
- * and koin-annotations binds a class to the interfaces it implements, so implementing this is what
- * makes a resolver findable.
+ * so implementing this, and binding to it, is what makes a resolver findable.
  *
  * A meta-annotation would have been nicer — `@Singleton annotation class GraphQLController`, one
  * mark instead of two. It does not work: Koin's compiler plugin matches direct annotations only, so

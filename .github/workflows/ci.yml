@@ -295,7 +295,7 @@ jobs:
       - run: bun install --frozen-lockfile
 
       # bun strips types, it does not check them — so TypeScript under `bun scripts/*.ts` buys
-      # nothing at all unless something runs tsc. This is that something, and it runs before the
+      # nothing at all unless something checks them (`bun check`). This is that something, and it runs before the
       # tests because a type error is the cheaper failure to read.
       - run: bun run typecheck
 

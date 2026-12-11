@@ -8,8 +8,8 @@
     "lib": ["ESNext"],
     "types": ["bun", "node"],
 
-    // bun strips types rather than checking them, so `tsc --noEmit` is the only thing that ever
-    // reads these settings. `bun run typecheck` is what CI calls, and what a contributor should.
+    // bun strips types rather than checking them, so `bun check` (or an editor) is the only thing
+    // that ever reads these settings. `bun run typecheck` is what CI calls, and what a contributor should.
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,

@@ -30,13 +30,15 @@ build time into `com.softistx.oauth.graphql`. Resolvers are Koin singletons impl
 and served by [`stx-graphix-ktor`](../../libs/api/stx-graphix/stx-graphix-ktor/README.md):
 
 ```kotlin
-@Singleton
 class PermissionController : GraphixResolver {
     @QueryMapping suspend fun permissions(): List<Permission> = …
     @BatchMapping suspend fun metadata(permissions: List<Permission>): Map<Permission, AuditMetadata> = …
     @MutationMapping suspend fun createPermission(@Argument input: CreatePermissionInput): Permission = …
     @SubscriptionMapping fun permissionChanged(): Flow<PermissionEvent> = …
 }
+
+// plugins/DependencyInjection.kt — the Koin DSL, no compiler plugin
+module { singleOf(::PermissionController) bind GraphixResolver::class }
 ```
 
 **On the SDL path, the Kotlin return type is read by nobody.** The document declares

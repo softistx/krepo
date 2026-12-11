@@ -1,4 +1,7 @@
 product: jvm/amper-plugin
+
+apply:
+  - //kotlin.module-template.yaml
 description: Kotlin Toolchain adapter of Apollo Kotlin codegen — schema and documents to Kotlin models
 
 dependencies:

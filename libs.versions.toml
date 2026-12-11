@@ -22,7 +22,7 @@ stx-storage = "0.2.4"
 stx-telemetry = "0.3.1"
 stx-testing = "0.3.0"
 stx-workflow = "0.4.2"
-kotlin = "2.4.20"
+kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
 coreKtx = "1.19.1"
 junit = "4.13.2"
@@ -63,7 +63,6 @@ swagger-parser = "2.1.49"
 kotlinpoet = "2.4.0"
 ktorfit = "2.7.5"
 koin = "4.2.2"
-koin-compiler = "1.2.4"
 kotest = "6.2.7"
 testcontainers = "2.0.5"
 # 7.8+ removes exported coroutine range methods, so the move waits for a breaking release of stx-redis.
@@ -164,13 +163,11 @@ apollo-runtime = { module = "com.apollographql.apollo:apollo-runtime", version.r
 
 material-kolor = { module = "com.materialkolor:material-kolor", version.ref = "material-kolor" }
 
-koin-compiler = { module = "io.insert-koin:koin-compiler-plugin", version.ref = "koin-compiler" }
 koin-androidx-compose = { module = "io.insert-koin:koin-androidx-compose" }
 koin-androidx-compose-navigation = { module = "io.insert-koin:koin-androidx-compose-navigation" }
 # Versioned, unlike the two unversioned koin-androidx aliases above, which take their version
 # from whatever BOM the consuming module names.
 koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
-koin-annotations = { module = "io.insert-koin:koin-annotations", version.ref = "koin" }
 koin-ktor = { module = "io.insert-koin:koin-ktor", version.ref = "koin" }
 koin-logger-slf4j = { module = "io.insert-koin:koin-logger-slf4j", version.ref = "koin" }
 
@@ -277,7 +274,7 @@ kafka-clients = { module = "org.apache.kafka:kafka-clients", version.ref = "kafk
 amqp-client = { module = "com.rabbitmq:amqp-client", version.ref = "amqp-client" }
 
 nimbus-jose-jwt = { module = "com.nimbusds:nimbus-jose-jwt", version = "10.11.1" }
-icu4j = { module = "com.ibm.icu:icu4j", version = "78.3" }
+icu4j = { module = "com.ibm.icu:icu4j", version = "79.1" }
 # ---- This repository's own artifacts -------------------------------------------------------------
 # The examples depend on these as *published* coordinates rather than as `//libs/...` modules, so
 # that what they exercise is the POM a consumer actually gets. See `stx-artifacts.module-template.yaml`.
@@ -334,7 +331,6 @@ compose = [
 	"work-runtime-ktx",
 	"koin-androidx-compose",
 	"koin-androidx-compose-navigation",
-	"koin-annotations",
 	"konform",
 	"kotlinx-rpc-krpc-client",
 	"kotlinx-rpc-krpc-ktor-client",
@@ -358,7 +354,7 @@ kotlinx = ["kotlinx-coroutines-core", "kotlinx-coroutines-reactive", "kotlinx-da
 ktor-mix = [
 	"icu4j", "spring-security-crypto", "commons-logging", "mail",
 	"mongodb-bsonx", "mongodb-driver", "mongodb-driver-extensions", "kasechange",
-	"konform", "rxrelay", "koin-ktor", "koin-logger-slf4j", "koin-annotations",
+	"konform", "rxrelay", "koin-ktor", "koin-logger-slf4j",
 ]
 
 ktor-test = ["kotlin-test-junit", "kotest-assertions-ktor", "kotest-runner-junit5", "kotest-framework-engine"]

@@ -2,6 +2,9 @@
 # wrong place.
 product: jvm/app
 
+apply:
+  - //kotlin.module-template.yaml
+
 dependencies:
   - //examples/material-demo/md-catalog
   # The School showcase app, started with `-- school`; see Main.kt.

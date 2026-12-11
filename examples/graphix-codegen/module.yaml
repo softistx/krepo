@@ -1,4 +1,7 @@
 product: jvm/lib
+
+apply:
+  - //kotlin.module-template.yaml
 description: Tiny catalogue that turns on both GraphQL codegen plugins against one schema
 
 dependencies:

@@ -1,6 +1,9 @@
 # An activity and a manifest. Same rule as the desktop launcher: nothing else belongs here.
 product: android/app
 
+apply:
+  - //kotlin.module-template.yaml
+
 dependencies:
   - //examples/material-demo/md-catalog
   - //examples/material-demo/md-school

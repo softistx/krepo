@@ -277,9 +277,9 @@ Switching to `auto` is a one-word change in `scripts/enable-central.ts`, and its
 
 ## The scripts
 
-**Everything under `scripts/` is TypeScript, run by bun and checked by `tsc`.** Bun executes `.ts`
+**Everything under `scripts/` is TypeScript, run by bun and checked by `bun check`.** Bun executes `.ts`
 directly — no build step, no emitted JavaScript — but it *strips* types rather than checking them,
-so `bun run typecheck` (`tsc --noEmit`, `strict`) is what makes the annotations mean anything, and
+so `bun run typecheck` (`bun check`, `strict`; TypeScript 7 stays a dependency so its native `tsc` can confirm what `bun check` reports) is what makes the annotations mean anything, and
 CI runs it before the tests. The specs are `bun:test` rather than kotest for the obvious reason:
 the kotest convention in this repo is about Kotlin. The two editing scripts rewrite files that
 decide how every module publishes, in a job nobody watches, so each one asserts its anchor matches
