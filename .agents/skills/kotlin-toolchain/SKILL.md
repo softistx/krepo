@@ -88,9 +88,7 @@ Key rules that are easy to get wrong:
 
 `settings.ktor: enabled` contributes a `$ktor.*` catalog whose keys are **not** a mechanical dashes-to-dots mapping of the artifact ids — verify a key with `./kotlin show dependencies -m <module>` before relying on it. Confirmed on 0.12.0 and still resolving on 0.14.1, whose full build compiles every Ktor module through them. The default `ktor.version` moved to 3.6.0 on 0.13.0 (3.5.2 on 0.12.x), which is why each module that enables Ktor pins `version:` to the catalog's — AGENTS.md has the rule:
 
-**`settings.kotlin.serialization: json` is deprecated since 0.14** (a warning on every module that used it): write `serialization: enabled` and add the format as a dependency, `- $kotlin.serialization.json`. Same resolved `kotlinx-serialization-*` set, checked module by module with `show dependencies`.
-
-**0.14 reports an unusable transitive dependency instead of skipping it** (KTC-6037): `kafka-clients` 4.4.0 → `lz4-java` 1.11.2 (Gradle capabilities, KTC-5532) fails `resolveDependenciesJvm`. The modules that resolve Kafka carry `settings.internal.excludeDependencies: [at.yawk.lz4:lz4-java]` — an undocumented, internal setting: drop it once KTC-5532 is fixed (the toolchain resolves Gradle capability variants). Published POMs are identical with and without it.
+Since 0.14, `serialization: json` is deprecated (write `enabled` plus `- $kotlin.serialization.json`) and an unusable transitive fails resolution (KTC-6037, Kafka's `lz4-java`): AGENTS.md has both rules.
 
 | Key | Artifact |
 | --- | --- |

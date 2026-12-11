@@ -33,7 +33,7 @@ import com.squareup.kotlinpoet.ParameterSpec
  * The interfaces are only half the client: `ktorfit-ksp` reads them and generates the
  * `createXxxApi()` builders that actually construct one. The consuming module therefore needs
  * `ktorfit-lib` plus `ktorfit-ksp` under `settings.kotlin.ksp.processors`, and
- * `settings.kotlin.serialization: json`.
+ * `settings.kotlin.serialization: enabled` with `$kotlin.serialization.json` among its dependencies.
  */
 public class KtorfitEmitter : SourceEmitter {
     override fun emit(

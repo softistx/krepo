@@ -34,10 +34,11 @@ test-dependencies:
 settings:
   kotlin:
     # For the document the spec round-trips. Nothing in `src/` is @Serializable: this is the block an
-    # application needs in its own module.yaml when the types it stores are.
+    # application needs in its own module.yaml when the types it stores are, with
+    # `$kotlin.serialization.json` under `dependencies`.
     serialization: enabled
   ktor:
     enabled: true
-    # Pinned to the catalog's `ktor` version rather than left to the toolchain's default, which is
-    # the same number today by coincidence.
+    # Pinned to the catalog's `ktor` version rather than left to the toolchain's default (3.6.0 on
+    # 0.14.1, behind the catalog).
     version: 3.6.2
