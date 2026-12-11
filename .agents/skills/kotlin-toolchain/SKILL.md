@@ -90,7 +90,7 @@ Key rules that are easy to get wrong:
 
 **`settings.kotlin.serialization: json` is deprecated since 0.14** (a warning on every module that used it): write `serialization: enabled` and add the format as a dependency, `- $kotlin.serialization.json`. Same resolved `kotlinx-serialization-*` set, checked module by module with `show dependencies`.
 
-**0.14 reports an unusable transitive dependency instead of skipping it** (KTC-6037): `kafka-clients` 4.4.0 → `lz4-java` 1.11.2 (Gradle capabilities, KTC-5532) fails `resolveDependenciesJvm`. The modules that resolve Kafka carry `settings.internal.excludeDependencies: [at.yawk.lz4:lz4-java]`.
+**0.14 reports an unusable transitive dependency instead of skipping it** (KTC-6037): `kafka-clients` 4.4.0 → `lz4-java` 1.11.2 (Gradle capabilities, KTC-5532) fails `resolveDependenciesJvm`. The modules that resolve Kafka carry `settings.internal.excludeDependencies: [at.yawk.lz4:lz4-java]` — an undocumented, internal setting: drop it once KTC-5532 is fixed (the toolchain resolves Gradle capability variants). Published POMs are identical with and without it.
 
 | Key | Artifact |
 | --- | --- |

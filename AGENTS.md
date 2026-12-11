@@ -403,7 +403,7 @@ Inspecting the resolved project model — cheap, and it catches manifest errors 
 `stx-material` declares two Apple targets, and on a Mac whose `xcode-select -p` answers
 `/Library/Developer/CommandLineTools` the build fails even with `Xcode.app` installed. Measured on
 both versions: 0.12.2 compiled the iOS klibs and then failed linking the iOS test binary, on
-`xcrun: unable to find utility "xcodebuild"`; 0.13.0 and 0.14.1 check first and fails in the
+`xcrun: unable to find utility "xcodebuild"`; 0.13.0 and 0.14.1 check first and fail in the
 `xcodeEnvironment` task with *"Xcode installation is not detected"*. Either
 `sudo xcode-select --switch /Applications/Xcode.app` once, or prefix the command with
 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`, which needs no root. A Linux host
@@ -540,6 +540,8 @@ settings:
 integration beside its library, the five Ktor examples and `server/oauth` — and every one of them carries the pin.
 
 **`kotlinx-serialization` follows the toolchain the same way.** `settings.kotlin.serialization: enabled` plus `$kotlin.serialization.json` (0.14 deprecated the old `serialization: json` format value, which added the same artifacts) makes the toolchain add `kotlinx-serialization-core` at its own default (1.11.0 on 0.14.1), so the catalog's `kotlinx-serialization` (the `-json` artifact) stays at that version: a higher one would put `json-jvm:1.12.0` next to `core-jvm:1.11.0` in the POMs, and Maven's nearest-wins rule would keep core 1.11 under json 1.12. Check `./kotlin show settings -m stx-common` and `./kotlin show dependencies -m stx-common` on every toolchain bump.
+
+**Kafka's `lz4-java` is excluded where Kafka resolves** (stx-kafka and its integrations, stx-testing, the two artifacts examples): 0.14 reports a transitive the toolchain cannot use (KTC-6037) and `lz4-java` 1.11.2 uses Gradle capability variants (KTC-5532). `settings.internal.excludeDependencies` is an undocumented, internal setting: drop it once KTC-5532 is fixed. The published POMs are identical with and without it.
 
 The catalog's `kotlin = "2.4.20"` entry is for consumers that need an explicit Kotlin version; the toolchain supplies its own compiler and stdlib (2.4.20 with CLI 0.14.1), so that entry does not control what this repo compiles with — nor what it publishes: every POM declares `kotlin-stdlib` at the toolchain's version, so a toolchain bump that moves the compiler moves that line in every family's next release. Spring Boot is the same — `springBoot: enabled` without a `version` imports the toolchain's default `spring-boot-dependencies` BOM into the POM (4.1.1 on 0.13.0 and 0.14.1, 4.1.0 on 0.12.2).
 
