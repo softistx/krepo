@@ -63,7 +63,6 @@ swagger-parser = "2.1.49"
 kotlinpoet = "2.4.0"
 ktorfit = "2.7.5"
 koin = "4.2.2"
-koin-compiler = "1.2.4"
 kotest = "6.2.7"
 testcontainers = "2.0.5"
 # 7.8+ removes exported coroutine range methods, so the move waits for a breaking release of stx-redis.
@@ -164,7 +163,6 @@ apollo-runtime = { module = "com.apollographql.apollo:apollo-runtime", version.r
 
 material-kolor = { module = "com.materialkolor:material-kolor", version.ref = "material-kolor" }
 
-koin-compiler = { module = "io.insert-koin:koin-compiler-plugin", version.ref = "koin-compiler" }
 koin-androidx-compose = { module = "io.insert-koin:koin-androidx-compose" }
 koin-androidx-compose-navigation = { module = "io.insert-koin:koin-androidx-compose-navigation" }
 # Versioned, unlike the two unversioned koin-androidx aliases above, which take their version
