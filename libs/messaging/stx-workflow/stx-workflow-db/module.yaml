@@ -26,6 +26,7 @@ dependencies:
   - //libs/data/stx-redis/stx-redis: compile-only
   - //libs/data/stx-jpa/stx-jpa: compile-only
   - //libs/data/stx-mongo/stx-mongo: compile-only
+  - $kotlin.serialization.json
 
 test-dependencies:
   # the specs stand each store up for real, so here the libraries are on the runtime classpath too
@@ -45,7 +46,7 @@ test-dependencies:
 
 settings:
   kotlin:
-    serialization: json
+    serialization: enabled
     # The Redis package writes the runnable index through redis.commands directly.
     optIns: [ io.lettuce.core.ExperimentalLettuceCoroutinesApi ]
     # For the one @Entity in `jpa/`: Hibernate instantiates it through a constructor nobody writes,

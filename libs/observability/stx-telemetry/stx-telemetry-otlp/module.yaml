@@ -7,6 +7,7 @@ apply:
 dependencies:
   # Exporter, Signal and the records this translates — all of it in the public API
   - //libs/observability/stx-telemetry/stx-telemetry: exported
+  - $kotlin.serialization.json
 
 test-dependencies:
   - $libs.kotest.runner.junit5
@@ -15,4 +16,4 @@ test-dependencies:
 
 settings:
   kotlin:
-    serialization: json
+    serialization: enabled

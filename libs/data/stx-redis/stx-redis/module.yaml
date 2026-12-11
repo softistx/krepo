@@ -29,7 +29,7 @@ test-dependencies:
 
 settings:
   kotlin:
-    serialization: json
+    serialization: enabled
     # Every one of Lettuce's coroutine command interfaces carries this requirement. Opting in once
     # here beats an @OptIn on every file that touches them; a consumer reaching past this module's
     # own API for RedisCoroutinesCommands opts in the same way.

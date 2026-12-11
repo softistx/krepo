@@ -15,6 +15,7 @@ dependencies:
   # runtime classpath of every application that installs it — and exported, because resolving what
   # was registered is the point.
   - $libs.ktor.server.di: exported
+  - $kotlin.serialization.json
 
 test-dependencies:
   - //libs/messaging/stx-workflow/stx-workflow-db
@@ -29,8 +30,8 @@ test-dependencies:
 settings:
   ktor:
     enabled: true
-    version: 3.6.0
+    version: 3.6.2
   kotlin:
-    # A consumer installing this plugin needs the same block: a workflow context is @Serializable
-    # by definition, and the specs here declare one.
-    serialization: json
+    # A consumer installing this plugin needs the same block, plus `$kotlin.serialization.json` under
+    # `dependencies`: a workflow context is @Serializable by definition, and the specs here declare one.
+    serialization: enabled

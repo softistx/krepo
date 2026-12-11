@@ -20,6 +20,7 @@ dependencies:
   # is on the runtime classpath of every application that installs it — and exported, because
   # resolving what was registered is the point.
   - $libs.ktor.server.di: exported
+  - $kotlin.serialization.json
 
 test-dependencies:
   # the replica set the spec talks to, started for the run when the workspace's own is not named
@@ -33,10 +34,11 @@ test-dependencies:
 settings:
   kotlin:
     # For the document the spec round-trips. Nothing in `src/` is @Serializable: this is the block an
-    # application needs in its own module.yaml when the types it stores are.
-    serialization: json
+    # application needs in its own module.yaml when the types it stores are, with
+    # `$kotlin.serialization.json` under `dependencies`.
+    serialization: enabled
   ktor:
     enabled: true
-    # Pinned to the catalog's `ktor` version rather than left to the toolchain's default, which is
-    # the same number today by coincidence.
-    version: 3.6.0
+    # Pinned to the catalog's `ktor` version rather than left to the toolchain's default (3.6.0 on
+    # 0.14.1, behind the catalog).
+    version: 3.6.2

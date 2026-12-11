@@ -108,11 +108,12 @@ dependencies:
   - $ktor.client.cio                 # an engine
   - $ktor.client.contentNegotiation
   - $ktor.serialization.kotlinx.json
+  - $kotlin.serialization.json
 
 settings:
   ktor: enabled
   kotlin:
-    serialization: json
+    serialization: enabled
     ksp:
       processors:
         - $libs.ktorfit.ksp
@@ -199,7 +200,7 @@ property is null — a parsed error body that silently says nothing. Pass the `W
 if it is configured differently.
 
 **`client: None`** — models only. They default to kotlinx.serialization, so the module needs
-`settings.kotlin.serialization: json`; set `models: Jackson` instead if that is what binds them.
+`settings.kotlin.serialization: enabled` and `$kotlin.serialization.json` under `dependencies`; set `models: Jackson` instead if that is what binds them.
 Use it where the API surface is hand-written or lives elsewhere but the payload types should still
 follow the document.
 

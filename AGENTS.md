@@ -4,7 +4,7 @@ Shared guidance for any coding agent working in this repository.
 
 ## What this repo is
 
-`nxgt-krepo` is a multi-module Kotlin library repository built with the **JetBrains Kotlin Toolchain 0.12+** (the `kotlin` CLI, formerly Amper) — *not* Gradle and *not* Maven. There is no `build.gradle.kts`, no `settings.gradle.kts`, and no `gradlew`.
+`nxgt-krepo` is a multi-module Kotlin library repository built with the **JetBrains Kotlin Toolchain 0.14+** (the `kotlin` CLI, formerly Amper) — *not* Gradle and *not* Maven. There is no `build.gradle.kts`, no `settings.gradle.kts`, and no `gradlew`.
 
 What exists:
 
@@ -149,7 +149,7 @@ The wiring is generated but installed by the consumer, because the consumer owns
 
 The skills in `.agents/skills/` carry this repo's working knowledge; use them instead of reasoning from memory:
 
-- **`kotlin-toolchain`** — manifest schema, catalog and template rules, commands, plus `references/`: a markdown cache of the full official documentation (50 pages, version recorded in `references/INDEX.md`).
+- **`kotlin-toolchain`** — manifest schema, catalog and template rules, commands, plus `references/`: a markdown cache of the full official documentation (version recorded in `references/INDEX.md`).
 - **`ktorfit`** — the Ktorfit HTTP client, including how it is wired up here through KSP alone, without its Gradle plugin.
 - **`compose-multiplatform`** — the UI stack behind `libs/ui/stx-material`: which platforms a Compose library may declare, what a non-Apple host does and does not verify, the real `$compose.*` catalog keys, and how kotest runs from a common `test/` tree. `references/` caches 67 pages of the official documentation.
 - **`material3-compose`** — the Material 3 API surface that actually compiles here. Its `references/` are *not* fetched: `$compose.material3` resolves to its own alpha version line, so the pages are generated from the resolved jar by `.agents/skills/material3-compose/scripts/extract_api.py`.
@@ -397,13 +397,13 @@ Inspecting the resolved project model — cheap, and it catches manifest errors 
 
 ### Toolchain wrapper
 
-`./kotlin` and `kotlin.bat` are committed wrappers pinning the toolchain to the `kotlin_cli_version` at the top of the script (0.13.0). **Use `./kotlin <command>`, not a bare `kotlin`**, so everyone builds with the same version regardless of what is on `PATH`. Regenerate with `kotlin update -c` (add `--target-version=<v>` to move the pin).
+`./kotlin` and `kotlin.bat` are committed wrappers pinning the toolchain to the `kotlin_cli_version` at the top of the script (0.14.1). **Use `./kotlin <command>`, not a bare `kotlin`**, so everyone builds with the same version regardless of what is on `PATH`. Regenerate with `kotlin update -c` (add `--target-version=<v>` to move the pin).
 
 **On macOS, `./kotlin build` needs the full Xcode selected, not the Command Line Tools.**
 `stx-material` declares two Apple targets, and on a Mac whose `xcode-select -p` answers
 `/Library/Developer/CommandLineTools` the build fails even with `Xcode.app` installed. Measured on
 both versions: 0.12.2 compiled the iOS klibs and then failed linking the iOS test binary, on
-`xcrun: unable to find utility "xcodebuild"`; 0.13.0 checks first and fails in the
+`xcrun: unable to find utility "xcodebuild"`; 0.13.0 and 0.14.1 check first and fail in the
 `xcodeEnvironment` task with *"Xcode installation is not detected"*. Either
 `sudo xcode-select --switch /Applications/Xcode.app` once, or prefix the command with
 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`, which needs no root. A Linux host
@@ -460,7 +460,7 @@ modules:
   - plugins/*
 ```
 
-Only directories that directly contain a `module.yaml` are matched, so grouping directories — `examples/material-demo`, the role folders under `libs/`, a family such as `libs/api/stx-graphix` — and every `src/`, `test/` and `build/` are ignored. Two ways a glob goes wrong: `**` is rejected — express depth with successive `*` segments, which is why `examples/*` and `examples/*/*` are both listed — and a pattern matching *nothing* is reported (a weak warning, re-measured on 0.13.0, seen when `libs/*` outlived the last module directly under `libs/`), so don't add a line for a directory that doesn't exist yet. There is no nesting: one `project.yaml` defines the project root, it has no include directive, and module dependencies may not cross a project boundary.
+Only directories that directly contain a `module.yaml` are matched, so grouping directories — `examples/material-demo`, the role folders under `libs/`, a family such as `libs/api/stx-graphix` — and every `src/`, `test/` and `build/` are ignored. Two ways a glob goes wrong: `**` is rejected — express depth with successive `*` segments, which is why `examples/*` and `examples/*/*` are both listed — and a pattern matching *nothing* is reported (a weak warning, re-measured on 0.14.1, seen when `libs/*` outlived the last module directly under `libs/`), so don't add a line for a directory that doesn't exist yet. There is no nesting: one `project.yaml` defines the project root, it has no include directive, and module dependencies may not cross a project boundary.
 
 **`libs/` is grouped by role, and a role folder is ownership, not a build boundary.** Six folders,
 each with its own line in `.github/CODEOWNERS`:
@@ -525,25 +525,27 @@ The catalog's `[bundles]` groupings map to the intended consumer surfaces of thi
 `$ktor.server.core` and the rest from the toolchain's *own* default version, which matched
 `ktor = "3.5.2"` in the catalog on 0.12.x by coincidence rather than by construction. Toolchain
 0.13.0 moved the default to 3.6.0 while the catalog was still on 3.5.2 — exactly the upgrade this
-rule was written for (the catalog has since caught up): without the pin, an artifact this repo names itself (`ktor-server-di`, on
+rule was written for (the catalog has since moved ahead of it, to 3.6.2): without the pin, an artifact this repo names itself (`ktor-server-di`, on
 `version.ref = "ktor"`) would now be a different Ktor from `ktor-server-core`. So:
 
 ```yaml
 settings:
   ktor:
     enabled: true
-    version: 3.6.0   # matches `ktor` in libs.versions.toml
+    version: 3.6.2   # matches `ktor` in libs.versions.toml
 ```
 
 `./kotlin show settings -m <module>` says which one is in force: `# module.yaml` when it is pinned,
 `# default` when the toolchain is choosing. Eighteen modules enable it — `stx-ktor`, every `*-ktor`
 integration beside its library, the five Ktor examples and `server/oauth` — and every one of them carries the pin.
 
-**`kotlinx-serialization` follows the toolchain the same way.** `settings.kotlin.serialization: json` makes the toolchain add `kotlinx-serialization-core` at its own default (1.11.0 on 0.13.0), so the catalog's `kotlinx-serialization` (the `-json` artifact) stays at that version: a higher one would put `json-jvm:1.12.0` next to `core-jvm:1.11.0` in the POMs, and Maven's nearest-wins rule would keep core 1.11 under json 1.12. Check `./kotlin show settings -m stx-common` and `./kotlin show dependencies -m stx-common` on every toolchain bump.
+**`kotlinx-serialization` follows the toolchain the same way.** `settings.kotlin.serialization: enabled` plus `$kotlin.serialization.json` (0.14 deprecated the old `serialization: json` format value, which added the same artifacts) makes the toolchain add `kotlinx-serialization-core` at its own default (1.11.0 on 0.14.1), so the catalog's `kotlinx-serialization` (the `-json` artifact) stays at that version: a higher one would put `json-jvm:1.12.0` next to `core-jvm:1.11.0` in the POMs, and Maven's nearest-wins rule would keep core 1.11 under json 1.12. Check `./kotlin show settings -m stx-common` and `./kotlin show dependencies -m stx-common` on every toolchain bump.
 
-The catalog's `kotlin = "2.4.20"` entry is for consumers that need an explicit Kotlin version; the toolchain supplies its own compiler and stdlib (2.4.20 with CLI 0.13.0), so that entry does not control what this repo compiles with — nor what it publishes: every POM declares `kotlin-stdlib` at the toolchain's version, so a toolchain bump that moves the compiler moves that line in every family's next release. Spring Boot is the same — `springBoot: enabled` without a `version` imports the toolchain's default `spring-boot-dependencies` BOM into the POM (4.1.1 on 0.13.0, 4.1.0 on 0.12.2).
+**Kafka's `lz4-java` is excluded where Kafka resolves** (stx-kafka and its integrations, stx-testing, the two artifacts examples): 0.14 reports a transitive the toolchain cannot use (KTC-6037) and `lz4-java` 1.11.2 uses Gradle capability variants (KTC-5532). `settings.internal.excludeDependencies` is an undocumented, internal setting: drop it once KTC-5532 is fixed. The published POMs are identical with and without it.
 
-A compiler plugin is tied to the compiler, and a bump can break it where no source changed. 0.13.0's Kotlin 2.4.20 failed `server/oauth` inside the Koin compiler plugin 1.1.0 — an `IrGenerationExtensionException` on a removed `getValueArgument` overload, preceded by Koin's own warning that 2.4.20 is newer than it was tested on. `koin-compiler = "1.2.1"` compiles it. Read that warning as the failure's first line, not as noise.
+The catalog's `kotlin = "2.4.20"` entry is for consumers that need an explicit Kotlin version; the toolchain supplies its own compiler and stdlib (2.4.20 with CLI 0.14.1), so that entry does not control what this repo compiles with — nor what it publishes: every POM declares `kotlin-stdlib` at the toolchain's version, so a toolchain bump that moves the compiler moves that line in every family's next release. Spring Boot is the same — `springBoot: enabled` without a `version` imports the toolchain's default `spring-boot-dependencies` BOM into the POM (4.1.1 on 0.13.0 and 0.14.1, 4.1.0 on 0.12.2).
+
+A compiler plugin is tied to the compiler, and a bump can break it where no source changed. 0.13.0's Kotlin 2.4.20 failed `server/oauth` inside the Koin compiler plugin 1.1.0 — an `IrGenerationExtensionException` on a removed `getValueArgument` overload, preceded by Koin's own warning that 2.4.20 is newer than it was tested on. `koin-compiler` 1.2.1 or later compiles it. Read that warning as the failure's first line, not as noise.
 
 ## Coroutine-first Kotlin
 

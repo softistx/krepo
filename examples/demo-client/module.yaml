@@ -7,6 +7,7 @@ dependencies:
   - $ktor.serialization.kotlinx.json
   # the spec's `format: date` becomes kotlinx.datetime.LocalDate in the kotlinx style
   - $libs.kotlinx.datetime
+  - $kotlin.serialization.json
 
 test-dependencies:
   # the end-to-end test drives the generated client against the real server
@@ -18,12 +19,12 @@ test-dependencies:
 settings:
   ktor:
     enabled: true
-    # Pinned to the catalog's `ktor` version rather than left to the toolchain's default, which is
-    # the same number today by coincidence. `$ktor.*` and a `$libs.*` alias on `version.ref = "ktor"`
+    # Pinned to the catalog's `ktor` version rather than left to the toolchain's default (3.6.0 on
+    # 0.14.1, behind the catalog). `$ktor.*` and a `$libs.*` alias on `version.ref = "ktor"`
     # have to be one version, or a toolchain upgrade splits them silently.
-    version: 3.6.0
+    version: 3.6.2
   kotlin:
-    serialization: json
+    serialization: enabled
     ksp:
       processors:
         - $libs.ktorfit.ksp

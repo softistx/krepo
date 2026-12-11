@@ -52,8 +52,8 @@ loop that outlives the redeploy it should have died with.
 
 ## A workflow context is @Serializable by definition
 
-So a module installing this plugin needs `settings.kotlin.serialization: json` in its own
-`module.yaml`. Nothing in `src/` here is serializable; the setting is the one the *caller* needs, and
+So a module installing this plugin needs `settings.kotlin.serialization: enabled`, with
+`$kotlin.serialization.json` under `dependencies`, in its own `module.yaml`. Nothing in `src/` here is serializable; the setting is the one the *caller* needs, and
 forgetting it is a `SerializationException` at the first `start`.
 
 ---

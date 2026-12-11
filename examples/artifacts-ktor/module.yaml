@@ -33,6 +33,7 @@ dependencies:
   - $libs.stx.amqp.ktor
   - $libs.stx.kafka.ktor
   - $libs.stx.storage.ktor
+  - $kotlin.serialization.json
 
 test-dependencies:
   - $libs.kotest.runner.junit5
@@ -40,8 +41,16 @@ test-dependencies:
   - $libs.kotest.assertions.core
 
 settings:
+  internal:
+    # kafka-clients 4.4.0 pulls lz4-java 1.11.2, whose Gradle variants declare capabilities, which
+    # the toolchain cannot resolve yet (KTC-5532). 0.13 skipped it silently; 0.14 reports it
+    # (KTC-6037). Nothing here compresses with LZ4, and the POM keeps the transitive for consumers
+    # (published POMs checked identical with and without it). Undocumented `internal` setting:
+    # Drop it once KTC-5532 is fixed (the toolchain resolves Gradle capability variants).
+    excludeDependencies:
+      - at.yawk.lz4:lz4-java
   ktor:
     enabled: true
-    version: 3.6.0
+    version: 3.6.2
   kotlin:
-    serialization: json
+    serialization: enabled

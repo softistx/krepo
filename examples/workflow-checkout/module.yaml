@@ -15,6 +15,7 @@ dependencies:
   - $libs.stx.redis
   # Lettuce logs through SLF4J; a no-op provider keeps the narration readable
   - $libs.slf4j.nop
+  - $kotlin.serialization.json
 
 test-dependencies:
   - $libs.kotest.runner.junit5
@@ -23,7 +24,7 @@ test-dependencies:
 
 settings:
   kotlin:
-    serialization: json
+    serialization: enabled
   jvm:
     # Stated rather than left to detection. The toolchain auto-detects a `main` only in a file named
     # `main.kt`; this one is `Checkout.kt`, next to the workflow it runs.

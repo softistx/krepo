@@ -15,6 +15,7 @@ dependencies:
   # and an exporter needs a collection and an insert. Depending on it would pull the Reactive Streams
   # driver into every application that wants telemetry in a database.
   - $libs.mongodb.driver: exported
+  - $kotlin.serialization.json
 
 test-dependencies:
   # mongoContainer(), which reuses MONGO_TEST_URI when the workspace's own replica set is up
@@ -27,4 +28,4 @@ test-dependencies:
 
 settings:
   kotlin:
-    serialization: json
+    serialization: enabled

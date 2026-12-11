@@ -11,6 +11,7 @@ dependencies:
   - $ktor.server.core
   - $ktor.server.netty
   - $libs.slf4j.nop
+  - $kotlin.serialization.json
 
 test-dependencies:
   - $ktor.server.testHost
@@ -21,9 +22,9 @@ test-dependencies:
 settings:
   ktor:
     enabled: true
-    version: 3.6.0
+    version: 3.6.2
   kotlin:
-    serialization: json
+    serialization: enabled
   jvm:
     # Stated rather than left to detection. The toolchain auto-detects a `main` only in a file named
     # `main.kt`; this one is `Shop.kt`, next to the `Catalog` it serves.

@@ -1,4 +1,4 @@
-<!-- Generated from https://kotlin-toolchain.org/0.13/user-guide/dependencies/ (v0.13) on 2026-10-01. Do not edit; re-run fetch_docs.py. -->
+<!-- Generated from https://kotlin-toolchain.org/latest/user-guide/dependencies/ (v0.14) on 2026-12-11. Do not edit; re-run fetch_docs.py. -->
 
 # Dependencies
 
@@ -358,7 +358,7 @@ repositories:
   - mavenLocal
 ```
 
-This is handy to consume libraries that you install locally, for example while testing them before a release. The same URL can also be used to [publish](../publishing/#publishing-to-the-local-maven-repository) into it.
+This is handy to consume libraries that you install locally, for example while testing them before a release. The same URL can also be used to [publish](../publishing/libraries/#publishing-to-the-local-maven-repository) into it.
 
 ### Authentication
 
@@ -518,7 +518,7 @@ fun sha256(value: String): String {
 
 ### Publishing libraries with SwiftPM dependencies
 
-When a [published library](../publishing/) declares SwiftPM dependencies, they are published alongside its artifacts so that consumers of the library know which Swift packages they have to fetch and link. Nothing needs to be configured for this: the SwiftPM dependencies of the library are described in an additional `-swiftpm-metadata.json` artifact, in the same format as the one published by the Kotlin Gradle Plugin.
+When a [published library](../publishing/libraries/) declares SwiftPM dependencies, they are published alongside its artifacts so that consumers of the library know which Swift packages they have to fetch and link. Nothing needs to be configured for this: the SwiftPM dependencies of the library are described in an additional `-swiftpm-metadata.json` artifact, in the same format as the one published by the Kotlin Gradle Plugin.
 
 Only the SwiftPM dependencies declared by the library itself are published. The ones declared by their own dependencies are published by those dependencies and are collected by walking the whole dependency graph.
 
