@@ -134,7 +134,9 @@ fun mongoContainer(image: String = MONGO_IMAGE): ContainerService<MongoDBContain
     ContainerService.declare(
         name = "mongodb",
         reusing = "MONGO_TEST_URI",
-        create = { MongoDBContainer(DockerImageName.parse(image).asCompatibleSubstituteFor("mongo")) },
+        create = {
+            MongoDBContainer(DockerImageName.parse(image).asCompatibleSubstituteFor("mongo")).withReplicaSet()
+        },
         endpointOf = MongoDBContainer::getReplicaSetUrl,
     )
 ```
@@ -148,8 +150,8 @@ without Testcontainers refusing a name it does not recognise.
 Image tags match what the workspace already runs — `mongo:8` — so a machine that has the image pulls
 nothing.
 
-`MongoDBContainer` rather than a bare `GenericContainer` because it initiates a single-node replica
-set, and `startTransaction` fails outright against a standalone `mongod`. That is verified, not
+`MongoDBContainer` rather than a bare `GenericContainer` because `withReplicaSet()` initiates a
+single-node replica set (Testcontainers 2 starts a standalone without it), and `startTransaction` fails outright against a standalone `mongod`. That is verified, not
 assumed: `stx-mongo`'s transaction specs pass against the container with `MONGO_TEST_URI` unset.
 
 ## Using one from a Spring application
