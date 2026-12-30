@@ -15,8 +15,9 @@ private const val MONGO_IMAGE = "mongo:8"
  * MongoDB as a single-node replica set.
  *
  * The replica set is not a preference: `startTransaction` fails outright against a standalone
- * `mongod`, so anything touching a session needs one. `MongoDBContainer` initiates one on startup,
- * which is the reason to use it over a bare [org.testcontainers.containers.GenericContainer].
+ * `mongod`, so anything touching a session needs one. `MongoDBContainer` initiates one on startup
+ * when asked with `withReplicaSet()` — Testcontainers 2 starts a standalone otherwise — which is the
+ * reason to use it over a bare [org.testcontainers.containers.GenericContainer].
  *
  * `MONGO_TEST_URI` reuses a server that is already up — the workspace's own replica set, or one CI
  * provisioned.
@@ -25,6 +26,8 @@ fun mongoContainer(image: String = MONGO_IMAGE): ContainerService<MongoDBContain
     ContainerService.declare(
         name = "mongodb",
         reusing = "MONGO_TEST_URI",
-        create = { MongoDBContainer(DockerImageName.parse(image).asCompatibleSubstituteFor("mongo")) },
+        create = {
+            MongoDBContainer(DockerImageName.parse(image).asCompatibleSubstituteFor("mongo")).withReplicaSet()
+        },
         endpointOf = MongoDBContainer::getReplicaSetUrl,
     )
