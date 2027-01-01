@@ -467,7 +467,7 @@ on nothing themselves, which is why their plan is one batch.
 
 Nothing. A release happens entirely on `develop`. `main` follows by fast-forward right after
 the merge, with `git checkout main && git merge --ff-only develop`, so it carries the latest
-release — which is consistent with the branch rule in AGENTS.md, where `main` is never a pull
+release — which is consistent with the branch rule in `docs/agents/git-and-releases.md`, where `main` is never a pull
 request target. Releasing from
 `main` would need a "Version Packages" PR opened against it, which this repository does not allow.
 

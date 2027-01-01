@@ -29,7 +29,7 @@ publishes, made on its own and with its own changeset.
 - **A Mac builds the Apple targets only with the full Xcode selected.** With `xcode-select -p` on
   the Command Line Tools, `./kotlin build` fails — on 0.13.0 and 0.14.1 up front in `xcodeEnvironment`, on
   0.12.2 later while linking the iOS test binary. `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`
-  fixes it per command; AGENTS.md's *Toolchain wrapper* has both errors.
+  fixes it per command; `docs/agents/toolchain-wrapper.md` has both errors.
 
 - **`iosX64` is not a valid platform for a Compose library.** The Compose artifacts publish for
   `[android, iosArm64, iosSimulatorArm64, js, jvm, macosArm64, wasmJs]` and nothing else, so

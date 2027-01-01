@@ -9,8 +9,8 @@ import com.softistx.material.foundation.style.spacing
 import com.softistx.material.foundation.theme.Tone
 
 /**
- * Material 3 has no alert or banner, so this one is built from primitives — see AGENTS.md's
- * *Building a component* for when that is the right answer.
+ * Material 3 has no alert or banner, so this one is built from primitives — see `docs/agents/compose-components.md`,
+ * *Building a component*, for when that is the right answer.
  *
  * A tonal surface with no outline: the tone lives on the [TonePlate] at the start, so a screen with
  * two notices spends two small spots of colour rather than two slabs. Only an error earns a

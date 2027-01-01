@@ -15,5 +15,5 @@ Base: develop. A PR opened against `main` has the wrong base — `main` is only 
 - [ ] Touching `libs/`? `./kotlin publish mavenLocal -m <library> --non-transitive`, then build a
       consumer. The examples resolve published coordinates, so this is what proves the POM names
       what a consumer needs
-- [ ] Documentation changed in this PR, not a later one — see the audience table in AGENTS.md for
+- [ ] Documentation changed in this PR, not a later one — see the audience table in `docs/agents/documentation.md` for
       which file owns what

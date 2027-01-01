@@ -5,7 +5,7 @@ Gradle, no Maven, no `gradlew`. A module is a directory with a `module.yaml`, re
 `project.yaml`. If you have only ever built Kotlin with Gradle, that is the one thing to internalise
 before anything below makes sense.
 
-[`AGENTS.md`](AGENTS.md) is the full working reference — every convention, with the reasoning. It is
+[`AGENTS.md`](AGENTS.md) is the full working reference — a digest, with every convention and its reasoning in `docs/agents/`. The whole is
 long because it is written for coding agents as much as for people. This file is the short version:
 what you need to open a pull request.
 
@@ -50,7 +50,7 @@ specs will use it instead of pulling an image. `libs/core/stx-testing/README.md`
 
 **Every pull request targets `develop`.** Branch off `develop`, open against `develop`, merge there.
 Nothing is merged into `main`, however small and however green — `main` is fast-forwarded to
-`develop` right after each merge into it (see AGENTS.md). A PR opened against `main` has the wrong
+`develop` right after each merge into it (see `docs/agents/git-and-releases.md`). A PR opened against `main` has the wrong
 base and wants recreating.
 
 The one exception is a feature too large for a single PR: its slices target that feature's own
@@ -112,7 +112,7 @@ they are typed and tested rather than left as the three-line scripts they look l
 
 ## What reviewers will look for
 
-- **Documentation in the same change as the code.** Not collected at the end. AGENTS.md has a table
+- **Documentation in the same change as the code.** Not collected at the end. `docs/agents/documentation.md` has a table
   mapping every documentation file to its single audience — a new query operator goes in
   `docs/jpa-criteria.md`, a new `stx.*` key in `docs/spring-configuration.md`, never in a README.
   A "what it does not handle" list still describing a previous phase is worse than no list.

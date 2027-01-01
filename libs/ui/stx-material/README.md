@@ -84,7 +84,7 @@ resolved once, the padding and rhythm inside a card, the hover state M3's chip d
 `ExpandableText`, `CodeBlock`, `SectionHeader`, `RelativeTime`, `ConfirmButton`,
 `PasswordMeter`, `Disclosure` and `SelectionBar` are built from primitives because M3 has nothing
 to start from; so is `ListDetailLayout`, because M3's `ListDetailPaneScaffold` sizes its panes from
-the window, not from the width offered. AGENTS.md's *Building a component* is the rule.
+the window, not from the width offered. `docs/agents/compose-components.md` is the rule.
 
 **Colour, shape, border and padding go through M3's own `*Colors` and `*Defaults`.** A `Style` is
 for what M3 has no parameter for:
@@ -117,7 +117,7 @@ Card(style = StxTheme.styles.card then { alpha(0.6f) })
 ## Adding a component
 
 The order of work, the checks and the proof are the `stx-material-components` skill
-(`.agents/skills/stx-material-components/SKILL.md`); AGENTS.md's *Building a component* and
+(`.agents/skills/stx-material-components/SKILL.md`); `docs/agents/compose-components.md`'s *Building a component* and
 *Styling a component* hold the rules. In short: M3 first, a `Style` for the rest, its story, its
 `docs/components.md` row and `docs/roadmap.md` box in the same change, and a pixel spec in
 `test@jvm/` for any claim about pixels.

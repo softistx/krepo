@@ -104,7 +104,7 @@ watchdog on.
 - **`wait = ZERO`**: a caller that cannot get in should go and do something else. Whoever holds it is
   already advancing this instance, and queueing behind them ends with every worker in a fleet parked
   on the same slow step.
-- **Held across suspending work, on purpose.** AGENTS.md's rule against that is about an in-process
+- **Held across suspending work, on purpose.** The rule against that (`docs/agents/coroutines.md`) is about an in-process
   `Mutex`, whose cost is queueing unrelated callers behind one. This is a lease on a resource, and
   holding it for the duration is the point — releasing it mid-step would let a second worker start
   the same step. The engine holds no in-process lock at all.

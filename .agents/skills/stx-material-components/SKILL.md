@@ -5,7 +5,7 @@ description: Create or modernise a component in libs/ui/stx-material — wrap Ma
 
 # Building a stx-material component
 
-The order of work. AGENTS.md's *Building a component* and *Styling a component* hold the rules; `material3-compose` lists what M3 offers; `styles` teaches the Styles API and says it does not cover Material components. This skill joins them: **M3 supplies the control, a `Style` supplies what M3 cannot express, a pixel spec proves it.** The look is Expressive by default — shape morph, springs, emphasised type — not an opt-in.
+The order of work. `docs/agents/compose-components.md` holds the rules; `material3-compose` lists what M3 offers; `styles` teaches the Styles API and says it does not cover Material components. This skill joins them: **M3 supplies the control, a `Style` supplies what M3 cannot express, a pixel spec proves it.** The look is Expressive by default — shape morph, springs, emphasised type — not an opt-in.
 
 Read first: `libs/ui/stx-material/docs/components.md` (what exists), `docs/tokens.md` (what a component may say instead of a number), and one neighbour with its `*Styles.kt` — `components/button/Button.kt`, `components/content/Card.kt`. A complete worked component is `references/worked-example.md`.
 

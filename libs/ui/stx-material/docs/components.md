@@ -20,7 +20,7 @@ under the finger. Only `Alert`, `EmptyState`, `Skeleton`, `ResponsiveButton`, `R
 `LabeledDivider`, `FilterBar`, `UploadField`, `StatusDot`, `Kbd`, `QuantityField`, `AvatarGroup`,
 `InlineEdit`, `ExpandableText`, `CodeBlock`, `SectionHeader`, `RelativeTime`, `ConfirmButton`,
 `PasswordMeter`, `Disclosure` and `SelectionBar` are built from primitives, because M3 has nothing
-to start from. AGENTS.md's *Building a component* is the rule.
+to start from. `docs/agents/compose-components.md` is the rule.
 
 ## Foundation
 
