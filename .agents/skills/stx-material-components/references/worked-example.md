@@ -289,7 +289,7 @@ story("Choice tile") { knobs ->
 }
 ```
 
-The catalogue consumes the *published* `stx-material`, not the module: run `./kotlin publish mavenLocal -m stx-material --non-transitive` (AGENTS.md, *Publishing*) before `./kotlin build -m md-catalog`, or the story cannot see the new component.
+The catalogue consumes the *published* `stx-material`, not the module: run `./kotlin publish mavenLocal -m stx-material --non-transitive` (`docs/agents/examples-and-publishing.md`, *Publishing*) before `./kotlin build -m md-catalog`, or the story cannot see the new component.
 
 ## Docs and changeset
 
